@@ -1,0 +1,70 @@
+Created At: 2026-11-27T23:12:02+08:00
+Completed At: 2026-11-27T23:12:06+08:00
+Command exited with code 0.
+
+Command output:
+PY_COMPILE_EXIT:0
+BOM_CHECK 06_stata_analysis.do: False
+BOM_CHECK 07_stata_did_analysis.do: False
+BOM_CHECK 08_stata_hs6_analysis.do: False
+LOG_CHECK 06_stata_analysis.log: err_count=0 closed=True
+LOG_CHECK 07_stata_did_analysis.log: err_count=0 closed=True
+LOG_CHECK 08_stata_hs6_analysis.log: err_count=0 closed=True
+
+Name                                  Length LastWriteTime      
+----                                  ------ -------------      
+baseline_twfe.csv                       1677 2026/11/27 22:55:15
+baseline_twfe_hs6.csv                   1700 2026/11/27 22:55:18
+did_table1_baseline.csv                 1539 2026/11/27 23:01:11
+did_table1_baseline.rtf                 8623 2026/11/27 23:01:11
+did_table2_heterogeneity.csv            1477 2026/11/27 23:01:14
+did_table2_heterogeneity.rtf            7819 2026/11/27 23:01:14
+did_table3b_continuous_tpu.csv          1467 2026/11/27 23:01:15
+did_table3b_continuous_tpu.rtf          8995 2026/11/27 23:01:15
+did_table3_robustness.csv               2314 2026/11/27 23:01:15
+did_table3_robustness.rtf              12956 2026/11/27 23:01:15
+did_table4_placebo.csv                   567 2026/11/27 23:01:15
+did_table4_placebo.rtf                  3408 2026/11/27 23:01:15
+hs6_table0b_top_products.csv            7428 2026/11/27 23:09:27
+hs6_table0_desc.csv                      853 2026/11/27 23:09:27
+hs6_table0_desc.rtf                     4191 2026/11/27 23:09:27
+hs6_table1_baseline.csv                 2014 2026/11/27 23:09:30
+hs6_table1_baseline.rtf                11514 2026/11/27 23:09:30
+hs6_table2_heterogeneity.csv            2015 2026/11/27 23:09:31
+hs6_table2_heterogeneity.rtf           10482 2026/11/27 23:09:31
+hs6_table3b_continuous_tpu.csv          1414 2026/11/27 23:09:34
+hs6_table3b_continuous_tpu.rtf          7840 2026/11/27 23:09:34
+hs6_table3_robustness.csv               2156 2026/11/27 23:09:33
+hs6_table3_robustness.rtf              11524 2026/11/27 23:09:33
+hs6_table4_placebo.csv                   951 2026/11/27 23:09:35
+hs6_table4_placebo.rtf                  5353 2026/11/27 23:09:35
+stata_table0_desc.csv                    635 2026/11/27 23:00:35
+stata_table0_desc.rtf                   3499 2026/11/27 23:00:35
+stata_table1_baseline.csv               1308 2026/11/27 23:00:38
+stata_table1_baseline.rtf               7336 2026/11/27 23:00:38
+stata_table2_heterogeneity.csv          1211 2026/11/27 23:00:40
+stata_table2_heterogeneity.rtf          6797 2026/11/27 23:00:40
+stata_table3_robustness.csv             1913 2026/11/27 23:00:40
+stata_table3_robustness.rtf            12274 2026/11/27 23:00:40
+stata_table4_placebo.csv                 620 2026/11/27 23:00:40
+stata_table4_placebo.rtf                3929 2026/11/27 23:00:40
+实证结果中文汇总表.md                           21897 2026/11/27 23:09:37
+did_fig1_event_study.png              204813 2026/11/27 23:01:12
+did_fig1_event_study_monthly.png      221819 2026/11/27 23:01:13
+did_fig1_event_study_monthly_wls.png  190535 2026/11/27 21:19:21
+did_fig2_permutation.png              119501 2026/11/27 23:01:52
+dynamic_beta_top20.png                 54138 2026/11/27 22:55:15
+hs6_fig1_event_study.png              210905 2026/11/27 23:09:37
+hs6_fig2_permutation.png              124008 2026/11/27 23:11:50
+stata_fig1_facts.png                  186197 2026/11/27 23:00:37
+stata_fig2_dynamic_beta.png            96620 2026/11/27 23:00:39
+stata_fig3_permutation_placebo.png    122186 2026/11/27 23:01:07
+comtrade_2023_us_exposure.csv          10148 2026/11/27 18:16:04
+comtrade_2023_us_exposure_hs6.csv      51741 2026/11/27 22:28:47
+panel_hs85_hs6_monthly.csv           6286871 2026/11/27 22:55:18
+panel_hs85_hs6_monthly.dta           6687651 2026/11/27 23:09:27
+panel_hs85_monthly.csv               1267659 2026/11/27 22:55:14
+panel_hs85_monthly.dta                913375 2026/11/27 23:00:35
+tpu_monthly.csv                        10601 2026/11/27 18:15:55
+
+

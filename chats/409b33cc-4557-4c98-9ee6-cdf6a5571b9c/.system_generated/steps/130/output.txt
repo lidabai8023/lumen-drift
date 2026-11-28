@@ -1,0 +1,103 @@
+Command exited with code 0.
+
+Command output:
+    exp_musd |  168.5409   329.0277   1256.218   3937.438 
+  tariff_pct |  9.736423   16.92951   20.07444   23.62536 
+us_expo~2023 |  .3718064    .632783   .7500824   .7500824 
+         tpu |  373.3122     554.85   603.0778   1151.356 
+       tpu_z |  .5680698    1.36467   1.576297   3.982178 
+
+. esttab using "`tab'\stata_table0_desc.csv", ///
+>     cells("count mean sd min p50 max") noobs replace csv label
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\tables\stata_table0_desc.csv not found)
+(output written to C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electr
+> onics-research\output\tables\stata_table0_desc.csv)
+
+. esttab using "`tab'\stata_table0_desc.rtf", ///
+>     cells("count(fmt(0)) mean(fmt(3)) sd(fmt(3)) min(fmt(3)) p50(fmt(3)) max(
+> fmt(3))") ///
+>     noobs replace label title("琛? 鏍稿績鏍锋湰鎻忚堪鎬х粺璁★紙Top 20 鍓旈櫎 8541 鍏変紡
+> 锛?023.01鈥?026.09锛?)
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\tables\stata_table0_desc.rtf not found)
+(output written to C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electr
+> onics-research\output\tables\stata_table0_desc.rtf)
+
+. restore
+
+. 
+. *----------------------------------------------------------------------------
+> ---
+. * 4. 鍥?1锛氱壒寰佷簨瀹炲弻杞磋秼鍔垮浘锛堟湀搴﹀嚭鍙ｆ€婚銆佹湁鏁堢◣鐜?vs TPU 鎸囨暟锛?
+. *----------------------------------------------------------------------------
+> ---
+. preserve
+
+. keep if excl_8541 == 1
+(45 observations deleted)
+
+. collapse (sum) customs_value calc_duties (first) tpu, by(ym_dt)
+
+. gen exp_busd = customs_value / 1e9
+
+. gen eff_tar_pct = (calc_duties / customs_value) * 100
+
+. format ym_dt %tmCCYY-NN
+
+. 
+. local d_ieepa = tm(2025m4)
+
+. local d_122   = tm(2026m2)
+
+. local d_301   = tm(2026m7)
+
+. 
+. twoway ///
+>     (line exp_busd ym_dt, yaxis(1) lcolor(navy) lwidth(medthick)) ///
+>     (line tpu ym_dt, yaxis(2) lcolor(cranberry) lpattern(dash) lwidth(medthic
+> k)), ///
+>     xline(`d_ieepa' `d_122' `d_301', lcolor(gs10) lpattern(shortdash)) ///
+>     ytitle("Vietnam HS85 Exports to US ($ Billion)", axis(1)) ///
+>     ytitle("Iacoviello TPU Index", axis(2)) ///
+>     xtitle("Month") ///
+>     xlabel(#10, angle(30) labsize(small)) ///
+>     legend(order(1 "Monthly Exports to US ($B, excl. 8541)" 2 "Monthly TPU In
+> dex") position(6) cols(2)) ///
+>     title("Vietnam Electronics Exports to US vs. TPU (2023.01鈥?026.09)", size
+> (medsmall)) ///
+>     scheme(s2color)
+
+. graph export "`fig'\stata_fig1_facts.png", width(1800) replace
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\stata_fig1_facts.png not found)
+file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\stata_fig1_facts.png saved as PNG format
+
+. restore
+
+. 
+. *----------------------------------------------------------------------------
+> ---
+. * 5. 琛?1锛氬熀鍑嗗洖褰掍笁绾胯〃锛堥€掕繘 5 鍒楋級
+. *----------------------------------------------------------------------------
+> ---
+. eststo clear
+
+. 
+. * (1) Top 20 excl 8541 - OLS 鏃犳湁鏁堝叧绋庢帶鍒?
+. eststo m1: reghdfe ln_export tpu_x_exp_lag0 tpu_x_exp_lag1 tpu_x_exp_lag2 tpu
+> _x_exp_lag3 ///
+>     if core_top20 == 1, absorb(hs4_id ym_dt) vce(cluster hs4_id)
+reghdfe requires uses the require package to maintain its dependencies; please 
+> install it:
+ - install from SSC
+ - install from GitHub
+r(9);
+
+end of do-file
+r(9);

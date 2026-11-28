@@ -1,0 +1,39 @@
+Created At: 2026-11-28T10:46:11+08:00
+Completed At: 2026-11-28T10:46:12+08:00
+## Query 1 [text] === HS85 Active G=98 Cutoffs (in china_analysis_run.log)
+china_analysis_run.log
+  125- 
+  126- . 
+  127: . display as text "=== HS85 Active G=98 Cutoffs ==="
+  128: === HS85 Active G=98 Cutoffs ===
+  129- 
+  130- . display "Median d_tar = `med_dtar' | China 2023 US Share: p25=`p25_cnsh', p50
+
+## Query 2 [text] === HS85 China Tariff Wedge (in china_analysis_run.log)
+china_analysis_run.log
+  148- . 
+  149- . * Summarize tariff wedge & China share by subgroup
+  150: . display as text "=== HS85 China Tariff Wedge & 2023 Share by Subgroup ==="
+  151: === HS85 China Tariff Wedge & 2023 Share by Subgroup ===
+  152- 
+  153- . foreach grp in "active_1m==1" "excl_ssd==1" "active_1m==1 & high_tar_hit==1" 
+
+## Query 3 [text] === HS85 CONTINUOUS TPU (in china_analysis_run.log)
+china_analysis_run.log
+  1458- . 
+  1459- . * Continuous TPU Horse Race (HS85)
+  1460: . display as text "=== HS85 CONTINUOUS TPU WITH EXOGENOUS CHINA HORSE RACE & TA
+  1461- > RIFF WEDGE ==="
+  1462: === HS85 CONTINUOUS TPU WITH EXOGENOUS CHINA HORSE RACE & TARIFF WEDGE ===
+  1463- 
+  1464- . ppmlhdfe exp_musd tpu_x_exp_lag0 tpu_x_exp_lag1 tpu_x_exp_lag2 tpu_x_exp_lag3
+
+## Query 4 [text] === APPAREL Active (in china_analysis_run.log)
+china_analysis_run.log
+  1732- . restore
+  1733- 
+  1734: . display as text "=== APPAREL Active G=101 Cutoffs: med_cn_share=`app_med_cn',
+  1735- >  med_vn_share=`app_med_vn' ==="
+  1736: === APPAREL Active G=101 Cutoffs: med_cn_share=.2324852049350739, med_vn_share=
+  1737- > .1963357329368591 ===
+  1738- 

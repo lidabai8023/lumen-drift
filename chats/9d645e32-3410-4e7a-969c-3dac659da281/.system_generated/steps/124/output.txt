@@ -1,0 +1,16 @@
+Created At: 2026-11-27T22:29:50+08:00
+Completed At: 2026-11-27T22:29:54+08:00
+Command exited with code 0.
+
+Command output:
+No BOM in C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\06_stata_analysis.do
+No BOM in C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\07_stata_did_analysis.do
+06 exit: 0
+07 exit: 0
+
+C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\06_stata_analysis.log:61:r(608);
+C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\06_stata_analysis.log:64:r(608);
+C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\07_stata_did_analysis.log:61:r(608);
+C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\07_stata_did_analysis.log:64:r(608);
+
+

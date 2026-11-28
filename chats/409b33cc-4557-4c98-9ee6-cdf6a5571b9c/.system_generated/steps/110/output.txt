@@ -1,0 +1,19 @@
+Created At: 2026-11-27T18:35:24+08:00
+Completed At: 2026-11-27T18:35:29+08:00
+Command exited with code 0.
+
+Command output:
+LOO excl 8517 WLS:
+                  coef      se       p
+tpu_x_exp_lag0  0.2588  0.1344  0.0545
+tpu_x_exp_lag1 -0.0276  0.1147  0.8100
+tpu_x_exp_lag2  0.1140  0.1737  0.5116
+tpu_x_exp_lag3  0.1880  0.0806  0.0199
+tariff_eff      0.5598  1.4887  0.7070
+LOO excl 8517 PPML:
+                  coef      se       p
+tpu_x_exp_lag0  0.3231  0.1129  0.0042
+tpu_x_exp_lag1  0.0252  0.0952  0.7908
+tpu_x_exp_lag2  0.1494  0.1486  0.3147
+tpu_x_exp_lag3  0.1283  0.1126  0.2546
+tariff_eff     -3.2357  2.6521  0.2224

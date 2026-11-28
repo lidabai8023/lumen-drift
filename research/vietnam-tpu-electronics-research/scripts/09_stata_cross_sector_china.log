@@ -1,0 +1,761 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-
+> research\scripts\09_stata_cross_sector_china.log
+  log type:  text
+ opened on:  28 Nov 2026, 11:04:19
+
+. 
+. capture program drop add_clust_stats
+
+. program define add_clust_stats, eclass
+  1.     args varname
+  2.     capture confirm scalar e(N_clust)
+  3.     if _rc == 0 {
+  4.         local G = e(N_clust)
+  5.         estadd scalar n_clust = `G'
+  6.         capture local b = _b[`varname']
+  7.         if _rc == 0 {
+  8.             local tval = abs(_b[`varname'] / _se[`varname'])
+  9.             estadd scalar p_t_small = 2 * ttail(`G' - 1, `tval')
+ 10.         }
+ 11.     }
+ 12. end
+
+. 
+. *----------------------------------------------------------------------------
+> ---
+. * 1. 构建两大产业月度加权税率与美国市场份额对比数据（用于表 5 与图 3）
+. *----------------------------------------------------------------------------
+> ---
+. * (A) HS85 Electronics (Active G=98)
+. import delimited using "`proc'\panel_hs85_hs6_monthly.csv", varnames(1) bindq
+> uotes(strict) stringcols(1 2 13 16) clear encoding(utf8)
+(49 vars, 11,520 obs)
+
+. gen ym_dt = monthly(ym, "YM")
+
+. format ym_dt %tm
+
+. encode hs6, gen(hs6_id)
+
+. bysort hs6_id: egen double mean_val_m = mean(customs_value / 1e6)
+
+. gen byte is_solar  = inlist(hs6, "854142", "854143")
+
+. gen byte active_1m = (mean_val_m >= 1.0 & !is_solar & !missing(us_exposure_20
+> 23))
+
+. 
+. preserve
+
+. keep if active_1m == 1
+(7,110 observations deleted)
+
+. collapse (sum) customs_value calc_duties us_imp_china cn_calc_duties us_imp_w
+> orld, by(ym ym_dt)
+
+. gen str12 sector      = "HS85_Elec"
+
+. gen double vn_tar_85  = (calc_duties / customs_value) * 100
+
+. gen double cn_tar_85  = (cn_calc_duties / us_imp_china) * 100
+
+. gen double wedge_85   = cn_tar_85 - vn_tar_85
+
+. gen double vn_sh_85   = (customs_value / us_imp_world) * 100
+
+. gen double cn_sh_85   = (us_imp_china / us_imp_world) * 100
+
+. tempfile m_hs85
+
+. save `m_hs85', replace
+(file C:\Users\Mayn\AppData\Local\Temp\ST_48a8_000002.tmp not found)
+file C:\Users\Mayn\AppData\Local\Temp\ST_48a8_000002.tmp saved as .dta format
+
+. restore
+
+. 
+. * Store HS85 Excl. 852351 ExogChina benchmark estimate for cross-sector Table
+>  6 col (1)
+. gen byte excl_ssd  = (active_1m == 1 & hs6 != "852351")
+
+. gen byte p_threat  = (ym_dt >= tm(2024m11) & ym_dt <= tm(2025m3))
+
+. gen byte p_ieepa   = (ym_dt >= tm(2025m4)  & ym_dt <= tm(2025m12))
+
+. gen byte p_2026    = (ym_dt >= tm(2026m1))
+
+. gen double did_thr = us_exposure_2023 * p_threat
+
+. gen double did_iee = us_exposure_2023 * p_ieepa
+
+. gen double did_26  = us_exposure_2023 * p_2026
+
+. gen double cn_thr  = cn_share_us_imp_2023 * p_threat
+
+. gen double cn_iee  = cn_share_us_imp_2023 * p_ieepa
+
+. gen double cn_26   = cn_share_us_imp_2023 * p_2026
+
+. eststo clear
+
+. eststo cs_hs85: ppmlhdfe customs_value did_thr did_iee did_26 cn_thr cn_iee c
+> n_26 tariff_eff cn_vn_tariff_wedge ///
+>     if excl_ssd == 1, absorb(hs6_id#month_num ym_dt) vce(cluster hs6_id) nolo
+> g
+Converged in 10 iterations and 25 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,365
+Absorbing 2 HDFE groups                           Residual df     =         96
+Statistics robust to heteroskedasticity           Wald chi2(8)    =      99.22
+Deviance             =  1.68738e+10               Prob > chi2     =     0.0000
+Log pseudolikelihood =  -8436919248               Pseudo R2       =     0.9797
+
+Number of clusters (hs6_id) =         97
+                                (Std. err. adjusted for 97 clusters in hs6_id)
+------------------------------------------------------------------------------
+             |               Robust
+customs_va~e | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .4316481   .2361193     1.83   0.068    -.0311374    .8944335
+     did_iee |   .6884103   .3303996     2.08   0.037     .0408389    1.335982
+      did_26 |   .9118492    .389491     2.34   0.019      .148461    1.675237
+      cn_thr |   .6365155   .1740746     3.66   0.000     .2953355    .9776955
+      cn_iee |  -.0633991   .2887453    -0.22   0.826    -.6293296    .5025314
+       cn_26 |  -.2479225    .298742    -0.83   0.407     -.833446     .337601
+  tariff_eff |  -2.178434   .8258849    -2.64   0.008    -3.797138   -.5597288
+cn_vn_tari~e |  -1.059879   .4982667    -2.13   0.033    -2.036464   -.0832947
+       _cons |   19.69379   .1291804   152.45   0.000      19.4406    19.94697
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+------------------------------------------------------------+
+        Absorbed FE | Categories  - Redundant  = Num. Coefs |
+--------------------+---------------------------------------|
+   hs6_id#month_num |      1164        1164           0    *|
+              ym_dt |        45           1          44     |
+------------------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. add_clust_stats did_iee
+
+added scalar:
+            e(n_clust) =  97
+
+added scalar:
+          e(p_t_small) =  .03985642
+
+. 
+. * (B) HS61+62 Apparel (Active G=101)
+. import delimited using "`proc'\panel_apparel_hs6_monthly.csv", varnames(1) bi
+> ndquotes(strict) stringcols(1 2 19 20 21) clear encoding(utf8)
+(46 vars, 9,450 obs)
+
+. gen ym_dt = monthly(ym, "YM")
+
+. format ym_dt %tm
+
+. encode hs6, gen(id)
+
+. xtset id ym_dt
+
+Panel variable: id (strongly balanced)
+ Time variable: ym_dt, 2023m1 to 2026m9
+         Delta: 1 month
+
+. 
+. gen double exp_musd    = customs_value / 1e6
+
+. gen double cn_exp_musd = us_imp_china / 1e6
+
+. gen byte   ch_num      = real(chapter)
+
+. bysort id: egen double mean_val_m = mean(exp_musd)
+
+. gen byte active_1m = (mean_val_m >= 1.0 & !missing(us_exposure_2023))
+
+. 
+. preserve
+
+. keep if active_1m == 1
+(4,905 observations deleted)
+
+. collapse (sum) customs_value calc_duties us_imp_china cn_calc_duties us_imp_w
+> orld, by(ym ym_dt)
+
+. gen double vn_tar_app = (calc_duties / customs_value) * 100
+
+. gen double cn_tar_app = (cn_calc_duties / us_imp_china) * 100
+
+. gen double wedge_app  = cn_tar_app - vn_tar_app
+
+. gen double vn_sh_app  = (customs_value / us_imp_world) * 100
+
+. gen double cn_sh_app  = (us_imp_china / us_imp_world) * 100
+
+. merge 1:1 ym ym_dt using `m_hs85', nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                                45  
+    -----------------------------------------
+
+. sort ym_dt
+
+. export delimited ym vn_tar_85 cn_tar_85 wedge_85 vn_sh_85 cn_sh_85 vn_tar_app
+>  cn_tar_app wedge_app vn_sh_app cn_sh_app ///
+>     using "`tab'\hs6_table5_china_vn_tariffs.csv", replace
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\tables\hs6_table5_china_vn_tariffs.csv not found)
+file C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research
+> \output\tables\hs6_table5_china_vn_tariffs.csv saved
+
+. 
+. *----------------------------------------------------------------------------
+> ---
+. * 2. 图 3：HS85 vs Apparel 中越实收税率与美进口份额对比双图
+. *----------------------------------------------------------------------------
+> ---
+. twoway ///
+>     (line cn_tar_85 ym_dt, lcolor(cranberry) lwidth(medthick)) ///
+>     (line vn_tar_85 ym_dt, lcolor(navy) lwidth(medthick)) ///
+>     (line cn_tar_app ym_dt, lcolor(orange_red) lpattern(dash) lwidth(medthin)
+> ) ///
+>     (line vn_tar_app ym_dt, lcolor(teal) lpattern(dash) lwidth(medthin)), ///
+>     xline(`=tm(2025m4)', lcolor(gs8) lpattern(shortdash)) ///
+>     xline(`=tm(2026m1)', lcolor(gs10) lpattern(dot)) ///
+>     xlabel(`=tm(2023m1)' `=tm(2024m1)' `=tm(2025m1)' `=tm(2025m4)' `=tm(2026m
+> 1)' `=tm(2026m9)', format(%tmCY.m) angle(30) labsize(small)) ///
+>     ylabel(0(15)75, angle(0) labsize(small)) ///
+>     ytitle("Weighted Effective Tariff (%)", size(small) margin(r=2)) ///
+>     xtitle("") ///
+>     title("Panel A: US Effective Tariffs (China vs Vietnam)", size(small)) //
+> /
+>     legend(order(1 "China HS85" 2 "Vietnam HS85" 3 "China Apparel" 4 "Vietnam
+>  Apparel") position(6) cols(2) size(vsmall) symxsize(5)) ///
+>     graphregion(margin(l=2 r=3 t=2 b=1)) scheme(s2color) name(pA, replace)
+
+. 
+. twoway ///
+>     (line cn_sh_85 ym_dt, lcolor(cranberry) lwidth(medthick)) ///
+>     (line vn_sh_85 ym_dt, lcolor(navy) lwidth(medthick)) ///
+>     (line cn_sh_app ym_dt, lcolor(orange_red) lpattern(dash) lwidth(medthin))
+>  ///
+>     (line vn_sh_app ym_dt, lcolor(teal) lpattern(dash) lwidth(medthin)), ///
+>     xline(`=tm(2025m4)', lcolor(gs8) lpattern(shortdash)) ///
+>     xline(`=tm(2026m1)', lcolor(gs10) lpattern(dot)) ///
+>     xlabel(`=tm(2023m1)' `=tm(2024m1)' `=tm(2025m1)' `=tm(2025m4)' `=tm(2026m
+> 1)' `=tm(2026m9)', format(%tmCY.m) angle(30) labsize(small)) ///
+>     ylabel(0(10)40, angle(0) labsize(small)) ///
+>     ytitle("Share in US Imports (%)", size(small) margin(r=2)) ///
+>     xtitle("") ///
+>     title("Panel B: US Import Market Share (China vs Vietnam)", size(small)) 
+> ///
+>     legend(order(1 "China HS85" 2 "Vietnam HS85" 3 "China Apparel" 4 "Vietnam
+>  Apparel") position(6) cols(2) size(vsmall) symxsize(5)) ///
+>     graphregion(margin(l=2 r=3 t=2 b=1)) scheme(s2color) name(pB, replace)
+
+. 
+. graph combine pA pB, cols(2) xsize(10) ysize(4.5) ///
+>     title("Electronics (HS 85) vs Apparel (HS 61+62): Tariff Wedge & US Share
+>  Reallocation", size(medsmall)) ///
+>     subtitle("Vertical lines: 2025.04 IEEPA Shock & 2026.01 Post-SCOTUS Trans
+> ition (Census Data)", size(small)) ///
+>     scheme(s2color)
+
+. graph export "`fig'\hs6_fig3_sector_tariff_wedge_share.png", width(2200) repl
+> ace
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\hs6_fig3_sector_tariff_wedge_share.png not found)
+file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\hs6_fig3_sector_tariff_wedge_share.png saved as PNG
+    format
+
+. restore
+
+. 
+. *----------------------------------------------------------------------------
+> ---
+. * 3. 表 6：跨行业（HS85 vs HS61+62 服装）与服装内部中国份额异质性对比表
+. *----------------------------------------------------------------------------
+> ---
+. preserve
+
+. keep if active_1m == 1 & ym_dt == tm(2024m1)
+(9,349 observations deleted)
+
+. summarize cn_share_us_imp_2023, detail
+
+                    cn_share_us_imp_2023
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     .0426718       .0390798
+ 5%     .0628553       .0426718
+10%     .1067956       .0480892       Obs                 101
+25%     .1642674       .0543692       Sum of wgt.         101
+
+50%     .2324852                      Mean           .2693428
+                        Largest       Std. dev.      .1566856
+75%     .3578349       .6408877
+90%     .5060719       .6437112       Variance       .0245504
+95%     .5624918       .6841057       Skewness        .862967
+99%     .6841057       .7249595       Kurtosis       3.195894
+
+. local app_med_cn = r(p50)
+
+. restore
+
+. 
+. gen byte high_cn_share = (cn_share_us_imp_2023 >= `app_med_cn')
+
+. gen byte p_threat = (ym_dt >= tm(2024m11) & ym_dt <= tm(2025m3))
+
+. gen byte p_ieepa  = (ym_dt >= tm(2025m4)  & ym_dt <= tm(2025m12))
+
+. gen byte p_2026   = (ym_dt >= tm(2026m1))
+
+. 
+. gen double did_thr = us_exposure_2023 * p_threat
+
+. gen double did_iee = us_exposure_2023 * p_ieepa
+
+. gen double did_26  = us_exposure_2023 * p_2026
+
+. gen double cn_thr  = cn_share_us_imp_2023 * p_threat
+
+. gen double cn_iee  = cn_share_us_imp_2023 * p_ieepa
+
+. gen double cn_26   = cn_share_us_imp_2023 * p_2026
+
+. 
+. label var did_thr            "VN Exposure x Threat (2024.11-2025.03)"
+
+. label var did_iee            "VN Exposure x IEEPA Shock (2025.04-2025.12)"
+
+. label var did_26             "VN Exposure x Transition/301 (2026.01-2026.09)"
+
+. label var cn_thr             "China 2023 Share x Threat"
+
+. label var cn_iee             "China 2023 Share x IEEPA Shock"
+
+. label var cn_26              "China 2023 Share x Transition/301"
+
+. label var tariff_eff         "VN Effective Tariff Rate"
+
+. label var cn_vn_tariff_wedge "CN-VN Tariff Wedge (tau_CN - tau_VN)"
+
+. label var ln_us_imp_china    "ln(US Imports from China)"
+
+. label var ln_us_imp_row      "ln(US Imports from RoW)"
+
+. 
+. eststo a1: ppmlhdfe exp_musd did_thr did_iee did_26 tariff_eff ///
+>     if active_1m == 1, absorb(id#month_num ym_dt) vce(cluster id) nolog
+Converged in 9 iterations and 19 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,545
+Absorbing 2 HDFE groups                           Residual df     =        100
+Statistics robust to heteroskedasticity           Wald chi2(4)    =       2.68
+Deviance             =  1558.349629               Prob > chi2     =     0.6129
+Log pseudolikelihood = -9036.295248               Pseudo R2       =     0.8112
+
+Number of clusters (id)     =        101
+                                   (Std. err. adjusted for 101 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |  -.0576523   .1169903    -0.49   0.622     -.286949    .1716444
+     did_iee |  -.0344448   .1464785    -0.24   0.814    -.3215374    .2526478
+      did_26 |  -.1405005   .1581626    -0.89   0.374    -.4504935    .1694924
+  tariff_eff |   .5862863   .8806741     0.67   0.506    -1.139803    2.312376
+       _cons |    3.09802   .2127544    14.56   0.000     2.681029    3.515011
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+--------------------------------------------------------+
+    Absorbed FE | Categories  - Redundant  = Num. Coefs |
+----------------+---------------------------------------|
+   id#month_num |      1212        1212           0    *|
+          ym_dt |        45           1          44     |
+--------------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. add_clust_stats did_iee
+
+added scalar:
+            e(n_clust) =  101
+
+added scalar:
+          e(p_t_small) =  .81457105
+
+. 
+. eststo a2: ppmlhdfe exp_musd did_thr did_iee did_26 tariff_eff ln_us_imp_chin
+> a ln_us_imp_row ///
+>     if active_1m == 1, absorb(id#month_num ym_dt) vce(cluster id) nolog
+Converged in 9 iterations and 19 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,545
+Absorbing 2 HDFE groups                           Residual df     =        100
+Statistics robust to heteroskedasticity           Wald chi2(6)    =      52.22
+Deviance             =  1396.388829               Prob > chi2     =     0.0000
+Log pseudolikelihood = -8955.314848               Pseudo R2       =     0.8129
+
+Number of clusters (id)     =        101
+                                   (Std. err. adjusted for 101 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |  -.0806211   .1159629    -0.70   0.487    -.3079042    .1466619
+     did_iee |   -.047717   .1256351    -0.38   0.704    -.2939573    .1985233
+      did_26 |  -.2181341   .1389761    -1.57   0.117    -.4905222    .0542541
+  tariff_eff |   .0175364   .9234809     0.02   0.985    -1.792453    1.827526
+ln_us_imp_~a |   .0947694   .0353953     2.68   0.007     .0253959    .1641428
+ln_us_imp_~w |   .3958908    .069928     5.66   0.000     .2588345    .5329471
+       _cons |  -5.406377   1.413034    -3.83   0.000    -8.175872   -2.636882
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+--------------------------------------------------------+
+    Absorbed FE | Categories  - Redundant  = Num. Coefs |
+----------------+---------------------------------------|
+   id#month_num |      1212        1212           0    *|
+          ym_dt |        45           1          44     |
+--------------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. add_clust_stats did_iee
+
+added scalar:
+            e(n_clust) =  101
+
+added scalar:
+          e(p_t_small) =  .70489445
+
+. 
+. eststo a3: ppmlhdfe exp_musd did_thr did_iee did_26 cn_thr cn_iee cn_26 tarif
+> f_eff cn_vn_tariff_wedge ///
+>     if active_1m == 1, absorb(id#month_num ym_dt) vce(cluster id) nolog
+Converged in 9 iterations and 19 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,545
+Absorbing 2 HDFE groups                           Residual df     =        100
+Statistics robust to heteroskedasticity           Wald chi2(8)    =      15.29
+Deviance             =  1545.035888               Prob > chi2     =     0.0537
+Log pseudolikelihood = -9029.638377               Pseudo R2       =     0.8114
+
+Number of clusters (id)     =        101
+                                   (Std. err. adjusted for 101 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |  -.0332793   .1204094    -0.28   0.782    -.2692774    .2027188
+     did_iee |  -.0321848    .140189    -0.23   0.818    -.3069503    .2425806
+      did_26 |  -.1437799   .1516752    -0.95   0.343    -.4410578     .153498
+      cn_thr |  -.0802206   .1532009    -0.52   0.601    -.3804889    .2200477
+      cn_iee |   .1566394   .1839949     0.85   0.395     -.203984    .5172628
+       cn_26 |   .2073848   .2243085     0.92   0.355    -.2322518    .6470215
+  tariff_eff |   .1738794   .9067641     0.19   0.848    -1.603346    1.951104
+cn_vn_tari~e |   -.451329   .1897748    -2.38   0.017    -.8232808   -.0793771
+       _cons |   3.229257   .2186813    14.77   0.000     2.800649    3.657864
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+--------------------------------------------------------+
+    Absorbed FE | Categories  - Redundant  = Num. Coefs |
+----------------+---------------------------------------|
+   id#month_num |      1212        1212           0    *|
+          ym_dt |        45           1          44     |
+--------------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. add_clust_stats did_iee
+
+added scalar:
+            e(n_clust) =  101
+
+added scalar:
+          e(p_t_small) =  .81888573
+
+. 
+. eststo a4: ppmlhdfe exp_musd did_thr did_iee did_26 cn_thr cn_iee cn_26 tarif
+> f_eff cn_vn_tariff_wedge ///
+>     if active_1m == 1 & high_cn_share == 1, absorb(id#month_num ym_dt) vce(cl
+> uster id) nolog
+Converged in 9 iterations and 19 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      2,250
+Absorbing 2 HDFE groups                           Residual df     =         49
+Statistics robust to heteroskedasticity           Wald chi2(8)    =      18.70
+Deviance             =  673.2310117               Prob > chi2     =     0.0166
+Log pseudolikelihood =  -4151.37103               Pseudo R2       =     0.7443
+
+Number of clusters (id)     =         50
+                                    (Std. err. adjusted for 50 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |  -.0567621   .1339368    -0.42   0.672    -.3192734    .2057492
+     did_iee |  -.0492211   .1708083    -0.29   0.773    -.3839992     .285557
+      did_26 |  -.2359644   .1854258    -1.27   0.203    -.5993922    .1274634
+      cn_thr |   .1794299   .2151903     0.83   0.404    -.2423354    .6011951
+      cn_iee |   .9735846   .3196524     3.05   0.002     .3470774    1.600092
+       cn_26 |   .9499781   .3646627     2.61   0.009     .2352524    1.664704
+  tariff_eff |  -.6396443   1.241147    -0.52   0.606    -3.072248    1.792959
+cn_vn_tari~e |  -.3881961   .2803875    -1.38   0.166    -.9377455    .1613533
+       _cons |   2.845526   .2626292    10.83   0.000     2.330782    3.360269
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+--------------------------------------------------------+
+    Absorbed FE | Categories  - Redundant  = Num. Coefs |
+----------------+---------------------------------------|
+   id#month_num |       600         600           0    *|
+          ym_dt |        45           1          44     |
+--------------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. add_clust_stats did_iee
+
+added scalar:
+            e(n_clust) =  50
+
+added scalar:
+          e(p_t_small) =  .77443531
+
+. 
+. eststo a5: ppmlhdfe exp_musd did_thr did_iee did_26 cn_thr cn_iee cn_26 tarif
+> f_eff cn_vn_tariff_wedge ///
+>     if active_1m == 1 & high_cn_share == 0, absorb(id#month_num ym_dt) vce(cl
+> uster id) nolog
+Converged in 7 iterations and 15 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      2,295
+Absorbing 2 HDFE groups                           Residual df     =         50
+Statistics robust to heteroskedasticity           Wald chi2(8)    =      13.82
+Deviance             =   819.846041               Prob > chi2     =     0.0865
+Log pseudolikelihood =  -4852.28793               Pseudo R2       =     0.8342
+
+Number of clusters (id)     =         51
+                                    (Std. err. adjusted for 51 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |  -.0709576    .238165    -0.30   0.766    -.5377525    .3958373
+     did_iee |  -.1966893   .2221356    -0.89   0.376    -.6320671    .2386886
+      did_26 |  -.2080816   .2635455    -0.79   0.430    -.7246213    .3084581
+      cn_thr |   .0550178   .7690953     0.07   0.943    -1.452381    1.562417
+      cn_iee |  -.0940978    .747035    -0.13   0.900    -1.558259    1.370064
+       cn_26 |   .1794441   .9182271     0.20   0.845    -1.620248    1.979136
+  tariff_eff |   1.128449   1.041924     1.08   0.279    -.9136851    3.170583
+cn_vn_tari~e |  -.5962576   .2406775    -2.48   0.013    -1.067977   -.1245383
+       _cons |   3.269109   .2634216    12.41   0.000     2.752812    3.785406
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+--------------------------------------------------------+
+    Absorbed FE | Categories  - Redundant  = Num. Coefs |
+----------------+---------------------------------------|
+   id#month_num |       612         612           0    *|
+          ym_dt |        45           1          44     |
+--------------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. add_clust_stats did_iee
+
+added scalar:
+            e(n_clust) =  51
+
+added scalar:
+          e(p_t_small) =  .38015438
+
+. 
+. eststo a6: ppmlhdfe exp_musd did_thr did_iee did_26 cn_thr cn_iee cn_26 tarif
+> f_eff cn_vn_tariff_wedge ///
+>     if active_1m == 1 & ch_num == 61, absorb(id#month_num ym_dt) vce(cluster 
+> id) nolog
+Converged in 9 iterations and 19 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      2,205
+Absorbing 2 HDFE groups                           Residual df     =         48
+Statistics robust to heteroskedasticity           Wald chi2(8)    =      46.82
+Deviance             =  858.1126262               Prob > chi2     =     0.0000
+Log pseudolikelihood = -4647.368798               Pseudo R2       =     0.8140
+
+Number of clusters (id)     =         49
+                                    (Std. err. adjusted for 49 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |  -.2599835   .2244733    -1.16   0.247    -.6999431    .1799761
+     did_iee |  -.5002696   .2270311    -2.20   0.028    -.9452423   -.0552969
+      did_26 |  -.5598412   .2516918    -2.22   0.026    -1.053148   -.0665344
+      cn_thr |  -.1635407   .2204519    -0.74   0.458    -.5956184    .2685371
+      cn_iee |   .3421428   .2437798     1.40   0.160    -.1356569    .8199424
+       cn_26 |   .2796887   .3042491     0.92   0.358    -.3166285    .8760059
+  tariff_eff |   .6308395   1.291371     0.49   0.625    -1.900201     3.16188
+cn_vn_tari~e |  -.0422221   .2778056    -0.15   0.879    -.5867111    .5022669
+       _cons |   3.284611   .3364723     9.76   0.000     2.625138    3.944085
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+--------------------------------------------------------+
+    Absorbed FE | Categories  - Redundant  = Num. Coefs |
+----------------+---------------------------------------|
+   id#month_num |       588         588           0    *|
+          ym_dt |        45           1          44     |
+--------------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. add_clust_stats did_iee
+
+added scalar:
+            e(n_clust) =  49
+
+added scalar:
+          e(p_t_small) =  .03238852
+
+. 
+. eststo a7: ppmlhdfe exp_musd did_thr did_iee did_26 cn_thr cn_iee cn_26 tarif
+> f_eff cn_vn_tariff_wedge ///
+>     if active_1m == 1 & ch_num == 62, absorb(id#month_num ym_dt) vce(cluster 
+> id) nolog
+Converged in 8 iterations and 17 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      2,340
+Absorbing 2 HDFE groups                           Residual df     =         51
+Statistics robust to heteroskedasticity           Wald chi2(8)    =      14.21
+Deviance             =  571.4026492               Prob > chi2     =     0.0764
+Log pseudolikelihood = -4324.509273               Pseudo R2       =     0.8053
+
+Number of clusters (id)     =         52
+                                    (Std. err. adjusted for 52 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .0668315   .1227442     0.54   0.586    -.1737426    .3074056
+     did_iee |   .0226597   .1358228     0.17   0.868    -.2435482    .2888676
+      did_26 |   .0296217   .1471518     0.20   0.840    -.2587905     .318034
+      cn_thr |   .3499291   .1714554     2.04   0.041     .0138828    .6859754
+      cn_iee |   .1392219   .1700269     0.82   0.413    -.1940247    .4724685
+       cn_26 |    .438578   .2282111     1.92   0.055    -.0087076    .8858636
+  tariff_eff |  -.1170577   1.186698    -0.10   0.921    -2.442943    2.208828
+cn_vn_tari~e |  -.3619807   .1784883    -2.03   0.043    -.7118113   -.0121501
+       _cons |   3.107426   .2493969    12.46   0.000     2.618617    3.596235
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+--------------------------------------------------------+
+    Absorbed FE | Categories  - Redundant  = Num. Coefs |
+----------------+---------------------------------------|
+   id#month_num |       624         624           0    *|
+          ym_dt |        45           1          44     |
+--------------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. add_clust_stats did_iee
+
+added scalar:
+            e(n_clust) =  52
+
+added scalar:
+          e(p_t_small) =  .86816137
+
+. 
+. eststo a8: ppmlhdfe cn_exp_musd did_thr did_iee did_26 cn_thr cn_iee cn_26 ta
+> riff_eff cn_vn_tariff_wedge ///
+>     if active_1m == 1, absorb(id#month_num ym_dt) vce(cluster id) nolog
+Converged in 9 iterations and 19 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,545
+Absorbing 2 HDFE groups                           Residual df     =        100
+Statistics robust to heteroskedasticity           Wald chi2(8)    =      37.00
+Deviance             =  1287.161292               Prob > chi2     =     0.0000
+Log pseudolikelihood = -8800.595987               Pseudo R2       =     0.7740
+
+Number of clusters (id)     =        101
+                                   (Std. err. adjusted for 101 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+ cn_exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .0168104   .0906693     0.19   0.853     -.160898    .1945189
+     did_iee |  -.3150251   .1408343    -2.24   0.025    -.5910551    -.038995
+      did_26 |  -.2152421   .1498049    -1.44   0.151    -.5088543    .0783702
+      cn_thr |   -.006551   .0910165    -0.07   0.943    -.1849401    .1718382
+      cn_iee |   .2190876   .1232011     1.78   0.075     -.022382    .4605573
+       cn_26 |   .2724541   .1430065     1.91   0.057    -.0078334    .5527417
+  tariff_eff |  -2.750061   1.223563    -2.25   0.025    -5.148201   -.3519209
+cn_vn_tari~e |  -2.200305   .8653393    -2.54   0.011    -3.896339   -.5042709
+       _cons |   3.736615   .2946772    12.68   0.000     3.159059    4.314172
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+--------------------------------------------------------+
+    Absorbed FE | Categories  - Redundant  = Num. Coefs |
+----------------+---------------------------------------|
+   id#month_num |      1212        1212           0    *|
+          ym_dt |        45           1          44     |
+--------------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. add_clust_stats did_iee
+
+added scalar:
+            e(n_clust) =  101
+
+added scalar:
+          e(p_t_small) =  .02751671
+
+. 
+. esttab cs_hs85 a1 a2 a3 a4 a5 a6 a7 a8 using "`tab'\hs6_table6_apparel_contra
+> st.csv", ///
+>     b(4) se(4) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N n_clust p_t_small r2_p, fmt(0 0 4 4) labels("Observations" "Clust
+> ers (HS6)" "Small-Cluster t(G-1) p (IEEPA)" "Pseudo R-sq")) ///
+>     mtitles("HS85_Ex852351_G97" "Apparel_Base_G101" "Apparel_EndogCtrl" "Appa
+> rel_ExogCN" "Apparel_HighCN_G50" "Apparel_LowCN_G51" "Apparel_Ch61_Knit" "App
+> arel_Ch62_Woven" "Apparel_CN_Exp") ///
+>     label replace csv
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\tables\hs6_table6_apparel_contrast.csv not found)
+(output written to C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electr
+> onics-research\output\tables\hs6_table6_apparel_contrast.csv)
+
+. 
+. esttab cs_hs85 a1 a2 a3 a4 a5 a6 a7 a8 using "`tab'\hs6_table6_apparel_contra
+> st.rtf", ///
+>     b(4) se(4) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N n_clust p_t_small r2_p, fmt(0 0 4 4) labels("Observations" "Clust
+> ers (HS6)" "Small-Cluster t(G-1) p (IEEPA)" "Pseudo R-sq")) ///
+>     mtitles("(1) HS85 Ex.852351" "(2) Apparel Base" "(3) Apparel EndogCtrl" "
+> (4) Apparel ExogCN" "(5) Apparel HighCN" "(6) Apparel LowCN" "(7) Ch.61 Knitt
+> ed" "(8) Ch.62 Woven" "(9) China Apparel Exp") ///
+>     title("Table 6: Cross-Sector Comparison (HS 85 Electronics vs HS 61+62 Ap
+> parel Benchmark)") label replace
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\tables\hs6_table6_apparel_contrast.rtf not found)
+(output written to C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electr
+> onics-research\output\tables\hs6_table6_apparel_contrast.rtf)
+
+. 
+. log close
+      name:  <unnamed>
+       log:  C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-
+> research\scripts\09_stata_cross_sector_china.log
+  log type:  text
+ closed on:  28 Nov 2026, 11:04:27
+-------------------------------------------------------------------------------

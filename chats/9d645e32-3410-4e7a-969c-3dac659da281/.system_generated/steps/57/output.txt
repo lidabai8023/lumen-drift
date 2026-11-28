@@ -1,0 +1,75 @@
+Created At: 2026-11-27T22:21:47+08:00
+Completed At: 2026-11-27T22:21:57+08:00
+Command exited with code 0.
+
+Command output:
+=== CHECK UV / VENV / CONDA ===
+
+Census cty lookup STATUS: 200 LEN: 8762 HEAD: <html style="font-size: 14px;">
+
+<head>
+    <title>Missing Key</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" type="text/css" href="assets/styles.css">
+    <script type="text/javascript" src="assets/jq
+Comtrade HS6 STATUS: 200 LEN: 5526 HEAD: {"elapsedTime":"0.23 secs","count":6,"data":[{"typeCode":"C","freqCode":"A","refPeriodId":20230101,"refYear":2023,"refMonth":52,"period":"2023","reporterCode":704,"reporterISO":null,"reporterDesc":null,"flowCode":"X","flowDesc":null,"partnerCode":0,"
+Name                   
+----                   
+.agent-browser         
+.android               
+.AndrowsBox            
+.antigravity_tools     
+.cache                 
+.cc-switch             
+.chatlab               
+.claude                
+.codebuddy             
+.codex                 
+.config                
+.copilot               
+.docker                
+.dockyard-dsh          
+.dotnet                
+.dsh                   
+.gemini                
+.github-copilot-cli    
+.grok                  
+.local                 
+.minimax               
+.openclaw              
+.pi                    
+.quarkclouddrive       
+.qwen-agent            
+.sheetagent            
+.ssh                   
+.t3                    
+.tmeet                 
+.venv-html-to-docx     
+.vscode                
+.vscode-shared         
+.workbuddy             
+.workbuddy-key-fallback
+.zcode                 
+ado                    
+Contacts               
+Documents              
+Downloads              
+Favorites              
+Links                  
+Music                  
+OneDrive               
+Qianwen                
+Saved Games            
+Searches               
+Videos                 
+WorkBuddy              
+WPS Cloud              
+WPSDrive               
+新建文件夹                  
+.venv                  
+data                   
+output                 
+scripts                
+研究总文档.md               
+
+

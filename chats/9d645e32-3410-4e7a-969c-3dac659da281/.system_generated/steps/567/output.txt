@@ -1,0 +1,9 @@
+Created At: 2026-11-28T11:00:25+08:00
+Completed At: 2026-11-28T11:00:31+08:00
+Command exited with code 0.
+
+Command output:
+06_stata_analysis.do EXIT=0 ERR=2 CLOSED=True
+07_stata_did_analysis.do EXIT=0 ERR=2 CLOSED=True
+08_stata_hs6_analysis.do EXIT=0 ERR=2 CLOSED=True
+09_stata_cross_sector_china.do EXIT=0 ERR=2 CLOSED=True

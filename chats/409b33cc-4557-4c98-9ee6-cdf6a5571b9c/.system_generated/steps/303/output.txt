@@ -1,0 +1,32 @@
+Created At: 2026-11-27T21:41:32+08:00
+Completed At: 2026-11-27T21:41:41+08:00
+The search for ""Fajgelbaum" "The Return to Protectionism" QJE event study tariffs monthly PPML OR log" returned the following summary:
+This query references the econometric framework used by Pablo D. Fajgelbaum, Pinelopi K. Goldberg, Patrick J. Kennedy, and Amit K. Khandelwal in their seminal paper, **"The Return to Protectionism"** (published in *The Quarterly Journal of Economics*, 2020)[1]. 
+
+Here is how the event study, monthly frequency, tariffs, and choices between **PPML** or **log specifications** fit together in their methodology:
+
+### 1. The Event Study Design
+The authors evaluate the short-run impact of the 2018 U.S.–China trade war (and retaliatory tariffs) using a monthly panel of trade data spanning January 2017 to April 2019[2]. To identify causal effects and check for parallel pre-trends or anticipatory behavior, they implement a variety-level event study framework[3][4]:
+* **Unit of Observation:** A "variety" defined as a 10-digit HS product-country pair (e.g., steel from Canada vs. steel from Brazil)[2].
+* **Event Time ($j$):** Centered around the exact month a tariff was implemented on a specific variety ($j = 0$)[5][6]. 
+* **Specification:** They interact event-time dummies with the tariff changes to trace out relative dynamic paths of targeted varieties compared to untargeted varieties, controlling for rich fixed effects (such as country-product and product-time fixed effects)[7].
+
+### 2. Log Transformations vs. PPML (Poisson Pseudo-Maximum Likelihood)
+When dealing with trade data, researchers frequently face choices regarding how to handle dependent variables (import values, quantities) that span wide distributions or include zeros:
+* **Log-Linear OLS Specifications:** In the core variety-level regressions and event studies of *The Return to Protectionism*, the paper relies heavily on log-transformed dependent variables (e.g., $\ln y_{st}$ for trade values, quantities, and unit values)[8]. This allows the coefficients to be interpreted directly as semi-elasticities or percentage changes.
+* **The Role of PPML:** While log specifications drop zero-trade observations (or require arbitrary small-value additions), alternative trade and gravity literature often utilizes **PPML** to properly account for zero trade flows and heteroskedasticity in multiplicative trade models[9][10]. In related follow-ups and broader trade policy evaluations (such as subsequent work on global reallocations by Fajgelbaum et al.), PPML is frequently adopted alongside log-linear models to ensure robustness against zeroes and re-confirm that selection bias from dropping non-trading varieties does not drive the main results[11].
+
+Sources:
+[1] [repec.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHW15Yr3rzK200tvLyefTIoiQpNAjWqy5GTPbgEpI-N-J0-L0ofaHTRcGFWnxkFKwHxfdwrJL8SsURoHueeU2GVYxV0uf0YvoN91cDj2aRDqGOGuHNfWVaM5NtmUOQ-FgAL-KUsJviMh17dITdXv7JIow==)
+[2] [github.io](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHQZwTC1AMIcuvoe3N0azZm1rrTw_FMhmdoHtddx5YyiXghsW25Dm7btgpMEVx2-10U0Syk5O5V-GeTNqcZMSbBHI97z4jtuxWhPQmKiXHF8UuOw4Azpk-1pUBvp0zQu7MofvApJgUYF1--mSWOPtCbh00D)
+[3] [units.it](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuhhr-SElk9TWHJEsNYBm9E-0m_JVDmvUiri4bVSnp9yiz7qZhWylmLXw4BiGMwdq7CA6OtJPoFKzL5KnKMs2FtBjLT-ztWXDxqbxRF3QvmSvPeaADwEGgW6uPkgSacS9ttNdJtmGPuO86qF4JqpQc2S7fequ_9g_B2uG-JgkViPWqNd-uIXuhsvknLJAVo_TwN_jiLOgvI3pfXtQo-Wgml7e_5uDn18LrdnKFlsK_)
+[4] [rieti.go.jp](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHLctUa7OC6N47ETTnPnpJ2BpZ2sSUx7gb9pveFPfMpUODVEeDmndTFJtWbopdL_gGfc1vnGsaqDiJLASuTQCaA7PQ61-7GvTp6lLlpDwEtI4LUhqNtoub574HtnNNPCgFwRGsYN5cf)
+[5] [github.io](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGdRHIv2twGes96RiJKJOlaNepwBssSgofHk3VR0WfuYbDzn0woES8ur5ToMfSFL2CvX-6XrGxraUqlAiKfm4HmcEHWIDVNdUhSqskeP_rtaay3DlnxkHAPWszybBSTe859NypRt7PKVCHGNAHGWZW_qvkM)
+[6] [ucla.edu](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF-NxX64ta1yjtYn-plN6pMz3K-sW9CjWjbelotrFIfMWLx9z6VVjnqBI2CkOVj31Me6Ci87AiAhlIHhVPiNfQ4GvkJVhCM646zmV5BuTFR-rpSU9M1KYkUlR6HOPv_G5os)
+[7] [oup.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTX2O4h-QqOEedIeE4MczqDRS9hD2oFksowaaczMghK0HW2THetXhjnMLM_6TJtdX9S-YF84icJW14p4V7DvzlmtEOd_PIGtwPclyqf890MfYscVvKvEZEamOi9pk_GxesOfbrR8ooba88JyRL8TwASF7V8A==)
+[8] [nber.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH78N2JoHYVq4dbcq8t5kFrolMKL1EQhPuvtk5JCe66MFf8Qj3arkcXnEqth7qHPR3dndqJdWDq61diOWzGmeEfvkAymVbvKs22cPmYoosFyAxFPdEn9rc23mA4QxqZX1YTVq0n_UK__auKcJGs_ZWtoJNpggdmVjkssy2n8SHio76ol_vb0Kg=)
+[9] [github.io](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHnapkJm4B1s7q1lT6S7tQFgcerVaC59j4BFdaDyBAcPTv3JBMZCvASFIraMUDl9tgKaJV_YgCDe3HVWpgzCfmL-6rsFWv7RKmthEnAWRRo5ft1gDybWUGMe-OjvVkObPeu9_l6ZGvL1WFnBPHKOQTHU6sdvYI-RWjO3yIm)
+[10] [github.io](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHfikhfRopvZYAwKUKOLqo1QH3ew-XjHhwnrMAm6fKSxwV4EuFO-c-PMZF2LaqcCp5iuMqHbfaOE-X251lvxezMN-4RczL8_rwnwtB5H9BOE8AS2wFnVlQzzUoJiKNSopkiSBMP5R4TCSiQsj0n)
+[11] [imf.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQELo-SbIuhuKlzAjVmbcbqa8UUjRTXt_LjwmGZH79IR31sjDNOLWupwEWTbhQN1lNsK2f0tSHBlj1Ylf9AyRyA-I0cvXoApYvInow6s9Rnqlk-b0UpSeFduDKOiwSgR-9LxeXmA9Z7NSOYaDEd5ys_IL2p9j__n-RDZhKD0vz5Xbpml5LzGXPAhhJJEFTRf)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

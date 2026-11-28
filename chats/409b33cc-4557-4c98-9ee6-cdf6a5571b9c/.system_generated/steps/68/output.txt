@@ -1,0 +1,33 @@
+Created At: 2026-11-27T18:31:05+08:00
+Completed At: 2026-11-27T18:31:10+08:00
+Command exited with code 1.
+
+Command output:
+Traceback (most recent call last):
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\.venv\Lib\site-packages\requests\models.py", line 1116, in json
+    return complexjson.loads(self.text, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayn\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayn\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayn\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\02_fetch_census_api.py", line 101, in <module>
+    fetch_vietnam_hs85_monthly(args.key)
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\02_fetch_census_api.py", line 44, in fetch_vietnam_hs85_monthly
+    cty_code = find_vietnam_cty_code(api_key)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\02_fetch_census_api.py", line 35, in find_vietnam_cty_code
+    rows = r.json()
+           ^^^^^^^^
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\.venv\Lib\site-packages\requests\models.py", line 1120, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

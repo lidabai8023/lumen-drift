@@ -1,0 +1,32 @@
+Created At: 2026-11-27T22:13:46+08:00
+Completed At: 2026-11-27T22:13:48+08:00
+Command exited with code 0.
+
+Command output:
+=== Share of total Core Top-20 Dollar Export Value (2023.01-2026.09) ===
+8517: $ 114.37B (55.44%)
+8518: $  17.02B ( 8.25%)
+8523: $  13.74B ( 6.66%)
+8525: $   9.97B ( 4.83%)
+8528: $   8.70B ( 4.22%)
+8544: $   8.41B ( 4.08%)
+8504: $   7.17B ( 3.48%)
+8508: $   3.96B ( 1.92%)
+Top 2 (8517+8523) share: 62.10%
+Top 3 (8517+8523+8518) share: 70.35%
+
+=== Exempt Core (8517, 8523, 8542) Mean Monthly $M by DID Phase ===
+8517: base= 1548.8  threat= 2319.0 (1.50x)  ieepa= 3173.8 (2.05x)  2026= 4459.8 (2.88x)
+8523: base=   62.7  threat=  183.0 (2.92x)  ieepa=  181.6 (2.89x)  2026= 1089.9 (17.37x)
+8542: base=   95.8  threat=   77.5 (0.81x)  ieepa=   48.0 (0.50x)  2026=  104.6 (1.09x)
+Non-Exempt 16 sum ($M/mo): 0_base=1318.6  1_threat=1563.8  2_ieepa=2112.0  3_2026=2052.9
+
+=== Pre-period (2023.01-2024.10) Tariff Range & Why Table 4 got +19.50** ===
+8501: min=3.15%, max=3.57%, mean=3.36%
+8502: min=1.95%, max=2.00%, mean=2.00%
+8507: min=3.42%, max=3.47%, mean=3.44%
+8512: min=1.49%, max=1.90%, mean=1.66%
+8528: min=1.63%, max=3.13%, mean=2.53%
+8537: min=2.68%, max=2.70%, mean=2.70%
+8543: min=1.23%, max=2.45%, mean=1.79%
+8544: min=2.48%, max=3.05%, mean=2.83%

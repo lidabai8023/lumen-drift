@@ -1,0 +1,43 @@
+Created At: 2026-11-27T18:34:49+08:00
+Completed At: 2026-11-27T18:34:56+08:00
+Command exited with code 1.
+
+Command output:
+=== 1. Top 20 HS4 Trajectory: 2023 vs 2024 vs 2025 vs 2026 (Monthly Mean $M) ===
+year                      2023     2024     2025     2026  growth_26_vs_23_pct
+rank_by_usa_2023 hs4                                                          
+1                8517  1464.05  1689.56  3032.53  4459.83               204.62
+2                8541   407.49   459.92    91.99    72.58               -82.19
+3                8528   132.67   162.79   257.75   228.87                72.51
+4                8544   130.35   151.54   217.22   269.20               106.53
+5                8504   125.54   135.20   168.31   224.84                79.09
+6                8525   168.68   207.90   248.43   273.89                62.37
+7                8518   298.08   360.34   474.15   381.55                28.00
+8                8542   113.21    76.81    53.91   104.62                -7.58
+9                8507    57.94    77.32    73.56   101.55                75.28
+10               8508    58.20    80.71   112.50   104.74                79.95
+11               8501    47.87    46.91    56.42    50.73                 5.99
+12               8537    32.30    28.48    38.84    55.69                72.39
+13               8536    24.62    27.52    35.58    48.00                94.95
+14               8502    17.49    36.70    72.29    43.39               148.05
+15               8526    14.80    16.50    33.31    31.31               111.63
+16               8529    14.74    12.92    19.47    20.24                37.30
+17               8543    47.56    41.59    94.71   110.89               133.15
+18               8531    31.49    50.23    68.80    86.98               176.21
+19               8523    19.56   137.80   170.16  1089.86              5470.60
+20               8512    12.07    13.73    16.86    21.03                74.24
+
+--- 1) Top 20 excl 8541 - Unweighted (lags 0..3) (N=855, R2_overall=-0.0131) ---
+                  coef      se       t       p
+tpu_x_exp_lag0  0.2871  0.1551  1.8506  0.0646
+tpu_x_exp_lag1 -0.0541  0.0745 -0.7260  0.4681
+tpu_x_exp_lag2  0.1245  0.1234  1.0084  0.3136
+tpu_x_exp_lag3  0.1565  0.0796  1.9664  0.0496
+tariff_eff     -2.2385  2.7950 -0.8009  0.4234
+Traceback (most recent call last):
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\05_explore_specs.py", line 47, in <module>
+    run_panel(top20_no41, cols_lags, "1) Top 20 excl 8541 - Unweighted (lags 0..3)")
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\05_explore_specs.py", line 36, in run_panel
+    wald = res.wald_test(R=R, q=np.zeros(1))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: PanelResults.wald_test() got an unexpected keyword argument 'R'

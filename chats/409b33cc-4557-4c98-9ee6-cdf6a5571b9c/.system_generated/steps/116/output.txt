@@ -1,0 +1,13 @@
+Created At: 2026-11-27T18:35:59+08:00
+Completed At: 2026-11-27T18:36:02+08:00
+Command exited with code 1.
+
+Command output:
+
+FullName                                          
+--------                                          
+D:\Downloads\SetupStataNow19.5.exe                
+D:\stata\StataMP-64.exe                           
+D:\stata\utilities\StataAdministrativeTools-64.exe
+
+

@@ -1,0 +1,577 @@
+Created At: 2026-11-27T20:34:41+08:00
+Completed At: 2026-11-27T20:34:47+08:00
+Command exited with code 0.
+
+Command output:
+
+. use "`root'\data\processed\panel_hs85_monthly.dta", clear
+
+. 
+. * Check on both Core Top 20 (excl 8541) and Active HS85 (35 products excl 854
+> 1)
+. gen byte post_2504 = (ym_dt >= tm(2025m4))
+
+. gen byte post_2411 = (ym_dt >= tm(2024m11))
+
+. 
+. * 3-stage split: Threat (2024.11-2025.03), IEEPA Shock Peak (2025.04-2025.12)
+> , Post-SCOTUS/122/301 (2026.01-2026.09)
+. gen byte p_threat = (ym_dt >= tm(2024m11) & ym_dt <= tm(2025m3))
+
+. gen byte p_ieepa  = (ym_dt >= tm(2025m4)  & ym_dt <= tm(2025m12))
+
+. gen byte p_2026   = (ym_dt >= tm(2026m1))
+
+. 
+. gen double did_2504 = us_exposure_2023 * post_2504
+
+. gen double did_2411 = us_exposure_2023 * post_2411
+
+. gen double did_thr  = us_exposure_2023 * p_threat
+
+. gen double did_iee  = us_exposure_2023 * p_ieepa
+
+. gen double did_26   = us_exposure_2023 * p_2026
+
+. 
+. display "=== 1. Core Top 20 excl 8541: Simple 2-period DID (Post >= 2025m4) =
+> =="
+=== 1. Core Top 20 excl 8541: Simple 2-period DID (Post >= 2025m4) ===
+
+. reghdfe ln_export did_2504 tariff_eff if core_top20 == 1, absorb(hs4_id ym_dt
+> ) vce(cluster hs4_id)
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        855
+Absorbing 2 HDFE groups                           F(   2,     18) =       3.57
+Statistics robust to heteroskedasticity           Prob > F        =     0.0494
+                                                  R-squared       =     0.9014
+                                                  Adj R-squared   =     0.8934
+                                                  Within R-sq.    =     0.0250
+Number of clusters (hs4_id)  =         19         Root MSE        =     0.4182
+
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+   ln_export | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    did_2504 |   .4945085   .5204709     0.95   0.355    -.5989603    1.587977
+  tariff_eff |  -2.156497   2.691905    -0.80   0.434    -7.811981    3.498986
+       _cons |   18.24617   .1957533    93.21   0.000     17.83491    18.65743
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. reghdfe ln_export did_2504 tariff_eff [aw=vn_export_usa_2023] if core_top20 =
+> = 1, absorb(hs4_id ym_dt) vce(cluster hs4_id)
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        855
+Absorbing 2 HDFE groups                           F(   2,     18) =       5.94
+Statistics robust to heteroskedasticity           Prob > F        =     0.0104
+                                                  R-squared       =     0.9803
+                                                  Adj R-squared   =     0.9787
+                                                  Within R-sq.    =     0.1103
+Number of clusters (hs4_id)  =         19         Root MSE        =     0.2304
+
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+   ln_export | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    did_2504 |   1.014598   .8931784     1.14   0.271    -.8619007    2.891096
+  tariff_eff |  -1.881396   .7457227    -2.52   0.021    -3.448102   -.3146909
+       _cons |   20.31236   .1255427   161.80   0.000      20.0486    20.57611
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. ppmlhdfe exp_musd did_2504 tariff_eff if core_top20 == 1, absorb(hs4_id ym_dt
+> ) vce(cluster hs4_id)
+Iteration 1:   deviance = 3.6557e+04  eps = .         iters = 4    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -2.86  P   
+Iteration 2:   deviance = 2.0552e+04  eps = 7.79e-01  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -3.77      
+Iteration 3:   deviance = 1.9654e+04  eps = 4.57e-02  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.24      
+Iteration 4:   deviance = 1.9629e+04  eps = 1.27e-03  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.35      
+Iteration 5:   deviance = 1.9629e+04  eps = 3.52e-06  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.36      
+Iteration 6:   deviance = 1.9629e+04  eps = 4.12e-11  iters = 2    tol = 1.0e-0
+> 5                                                                            
+>    min(eta) =  -4.36   S  
+Iteration 7:   deviance = 1.9629e+04  eps = 3.43e-16  iters = 2    tol = 1.0e-0
+> 7                                                                            
+>    min(eta) =  -4.36   S O
+-------------------------------------------------------------------------------
+> -----------------------------
+(legend: p: exact partial-out   s: exact solver   h: step-halving   o: epsilon 
+> below tolerance)
+Converged in 7 iterations and 18 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =        855
+Absorbing 2 HDFE groups                           Residual df     =         18
+Statistics robust to heteroskedasticity           Wald chi2(2)    =      25.75
+Deviance             =  19628.87194               Prob > chi2     =     0.0000
+Log pseudolikelihood = -12473.70916               Pseudo R2       =     0.9529
+
+Number of clusters (hs4_id) =         19
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    did_2504 |  -.3531242   1.154779    -0.31   0.760    -2.616449      1.9102
+  tariff_eff |  -2.491839   .7150412    -3.48   0.000    -3.893294   -1.090384
+       _cons |   6.840716   .2266859    30.18   0.000      6.39642    7.285012
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+. display "=== 2. Core Top 20 excl 8541: Simple 2-period DID (Post >= 2024m11) 
+> ==="
+=== 2. Core Top 20 excl 8541: Simple 2-period DID (Post >= 2024m11) ===
+
+. reghdfe ln_export did_2411 tariff_eff [aw=vn_export_usa_2023] if core_top20 =
+> = 1, absorb(hs4_id ym_dt) vce(cluster hs4_id)
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        855
+Absorbing 2 HDFE groups                           F(   2,     18) =       6.46
+Statistics robust to heteroskedasticity           Prob > F        =     0.0077
+                                                  R-squared       =     0.9804
+                                                  Adj R-squared   =     0.9788
+                                                  Within R-sq.    =     0.1154
+Number of clusters (hs4_id)  =         19         Root MSE        =     0.2297
+
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+   ln_export | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    did_2411 |   1.059111    .813266     1.30   0.209    -.6494974     2.76772
+  tariff_eff |  -1.902197   .7166545    -2.65   0.016    -3.407833   -.3965622
+       _cons |   20.26804    .143795   140.95   0.000     19.96593    20.57014
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. ppmlhdfe exp_musd did_2411 tariff_eff if core_top20 == 1, absorb(hs4_id ym_dt
+> ) vce(cluster hs4_id)
+Iteration 1:   deviance = 3.6569e+04  eps = .         iters = 4    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -2.85  P   
+Iteration 2:   deviance = 2.0601e+04  eps = 7.75e-01  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -3.76      
+Iteration 3:   deviance = 1.9707e+04  eps = 4.54e-02  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.23      
+Iteration 4:   deviance = 1.9682e+04  eps = 1.25e-03  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.35      
+Iteration 5:   deviance = 1.9682e+04  eps = 3.45e-06  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.36      
+Iteration 6:   deviance = 1.9682e+04  eps = 3.99e-11  iters = 2    tol = 1.0e-0
+> 5                                                                            
+>    min(eta) =  -4.36   S  
+Iteration 7:   deviance = 1.9682e+04  eps = 0.00e+00  iters = 2    tol = 1.0e-0
+> 7                                                                            
+>    min(eta) =  -4.36   S O
+-------------------------------------------------------------------------------
+> -----------------------------
+(legend: p: exact partial-out   s: exact solver   h: step-halving   o: epsilon 
+> below tolerance)
+Converged in 7 iterations and 18 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =        855
+Absorbing 2 HDFE groups                           Residual df     =         18
+Statistics robust to heteroskedasticity           Wald chi2(2)    =      25.53
+Deviance             =  19682.05748               Prob > chi2     =     0.0000
+Log pseudolikelihood = -12500.30193               Pseudo R2       =     0.9528
+
+Number of clusters (hs4_id) =         19
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    did_2411 |  -.0943011   1.158705    -0.08   0.935    -2.365321    2.176719
+  tariff_eff |  -2.469006   .7115125    -3.47   0.001    -3.863545   -1.074467
+       _cons |   6.795603   .2644705    25.70   0.000      6.27725    7.313956
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+. display "=== 3. Core Top 20 excl 8541: 3-Stage DID (2024.11-25.03 | 2025.04-2
+> 5.12 | 2026.01-26.09) ==="
+=== 3. Core Top 20 excl 8541: 3-Stage DID (2024.11-25.03 | 2025.04-25.12 | 2026
+> .01-26.09) ===
+
+. reghdfe ln_export did_thr did_iee did_26 tariff_eff [aw=vn_export_usa_2023] i
+> f core_top20 == 1, absorb(hs4_id ym_dt) vce(cluster hs4_id)
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        855
+Absorbing 2 HDFE groups                           F(   4,     18) =       4.68
+Statistics robust to heteroskedasticity           Prob > F        =     0.0092
+                                                  R-squared       =     0.9806
+                                                  Adj R-squared   =     0.9790
+                                                  Within R-sq.    =     0.1268
+Number of clusters (hs4_id)  =         19         Root MSE        =     0.2285
+
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+   ln_export | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .7346048   .4372519     1.68   0.110    -.1840274    1.653237
+     did_iee |   1.543188   .9638882     1.60   0.127    -.4818656    3.568242
+      did_26 |   .7578313   1.004764     0.75   0.460      -1.3531    2.868763
+  tariff_eff |  -1.883273    .743013    -2.53   0.021    -3.444286   -.3222608
+       _cons |   20.26746   .1447717   140.00   0.000      19.9633    20.57161
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. ppmlhdfe exp_musd did_thr did_iee did_26 tariff_eff if core_top20 == 1, absor
+> b(hs4_id ym_dt) vce(cluster hs4_id)
+Iteration 1:   deviance = 3.5285e+04  eps = .         iters = 4    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -2.85  P   
+Iteration 2:   deviance = 1.9089e+04  eps = 8.48e-01  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -3.75      
+Iteration 3:   deviance = 1.8167e+04  eps = 5.08e-02  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.23      
+Iteration 4:   deviance = 1.8141e+04  eps = 1.43e-03  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.34      
+Iteration 5:   deviance = 1.8141e+04  eps = 4.11e-06  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.35      
+Iteration 6:   deviance = 1.8141e+04  eps = 5.09e-11  iters = 2    tol = 1.0e-0
+> 5                                                                            
+>    min(eta) =  -4.35   S  
+Iteration 7:   deviance = 1.8141e+04  eps = 0.00e+00  iters = 2    tol = 1.0e-0
+> 7                                                                            
+>    min(eta) =  -4.35   S O
+-------------------------------------------------------------------------------
+> -----------------------------
+(legend: p: exact partial-out   s: exact solver   h: step-halving   o: epsilon 
+> below tolerance)
+Converged in 7 iterations and 18 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =        855
+Absorbing 2 HDFE groups                           Residual df     =         18
+Statistics robust to heteroskedasticity           Wald chi2(4)    =      30.77
+Deviance             =  18140.77039               Prob > chi2     =     0.0000
+Log pseudolikelihood = -11729.65839               Pseudo R2       =     0.9557
+
+Number of clusters (hs4_id) =         19
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .5486021   .6083155     0.90   0.367    -.6436744    1.740879
+     did_iee |   1.151406   .6694952     1.72   0.085    -.1607805    2.463593
+      did_26 |  -1.285012   1.975431    -0.65   0.515    -5.156785    2.586761
+  tariff_eff |  -2.572606   .7985199    -3.22   0.001    -4.137676   -1.007535
+       _cons |   6.806139   .2714443    25.07   0.000     6.274118     7.33816
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+. display "=== 4. Active 35 HS85 excl 8541: 3-Stage DID & Simple DID ==="
+=== 4. Active 35 HS85 excl 8541: 3-Stage DID & Simple DID ===
+
+. reghdfe ln_export did_thr did_iee did_26 tariff_eff [aw=vn_export_usa_2023] i
+> f is_active_1m == 1 & excl_8541 == 1, absorb(hs4_id ym_dt) vce(cluster hs4_id
+> )
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =      1,575
+Absorbing 2 HDFE groups                           F(   4,     34) =       4.90
+Statistics robust to heteroskedasticity           Prob > F        =     0.0031
+                                                  R-squared       =     0.9812
+                                                  Adj R-squared   =     0.9802
+                                                  Within R-sq.    =     0.1010
+Number of clusters (hs4_id)  =         35         Root MSE        =     0.2340
+
+                                (Std. err. adjusted for 35 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+   ln_export | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .6378512   .4034308     1.58   0.123    -.1820189    1.457721
+     did_iee |   1.368176   .8835673     1.55   0.131     -.427449      3.1638
+      did_26 |   .6152028   .9283233     0.66   0.512    -1.271377    2.501783
+  tariff_eff |  -1.700561   .6988146    -2.43   0.020    -3.120723    -.280399
+       _cons |    20.2264     .13443   150.46   0.000     19.95321     20.4996
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        35          35           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. ppmlhdfe exp_musd did_thr did_iee did_26 tariff_eff if is_active_1m == 1 & ex
+> cl_8541 == 1, absorb(hs4_id ym_dt) vce(cluster hs4_id)
+Iteration 1:   deviance = 5.4394e+04  eps = .         iters = 4    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -3.48  P   
+Iteration 2:   deviance = 2.4889e+04  eps = 1.19e+00  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.46      
+Iteration 3:   deviance = 2.0720e+04  eps = 2.01e-01  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -5.45      
+Iteration 4:   deviance = 2.0115e+04  eps = 3.01e-02  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -6.21      
+Iteration 5:   deviance = 2.0053e+04  eps = 3.06e-03  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -6.69      
+Iteration 6:   deviance = 2.0051e+04  eps = 1.32e-04  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -6.85      
+Iteration 7:   deviance = 2.0051e+04  eps = 5.98e-07  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -6.87      
+Iteration 8:   deviance = 2.0051e+04  eps = 2.35e-11  iters = 2    tol = 1.0e-0
+> 5                                                                            
+>    min(eta) =  -6.87   S  
+Iteration 9:   deviance = 2.0051e+04  eps = 0.00e+00  iters = 2    tol = 1.0e-0
+> 8                                                                            
+>    min(eta) =  -6.87   S O
+-------------------------------------------------------------------------------
+> -----------------------------
+(legend: p: exact partial-out   s: exact solver   h: step-halving   o: epsilon 
+> below tolerance)
+Converged in 9 iterations and 22 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      1,575
+Absorbing 2 HDFE groups                           Residual df     =         34
+Statistics robust to heteroskedasticity           Wald chi2(4)    =      20.57
+Deviance             =  20050.81685               Prob > chi2     =     0.0004
+Log pseudolikelihood = -13863.95232               Pseudo R2       =     0.9629
+
+Number of clusters (hs4_id) =         35
+                                (Std. err. adjusted for 35 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |    .417526   .5461588     0.76   0.445    -.6529255    1.487977
+     did_iee |    .980741   .5875981     1.67   0.095      -.17093    2.132412
+      did_26 |  -1.133299     1.7215    -0.66   0.510    -4.507377    2.240779
+  tariff_eff |  -2.158663   .7727136    -2.79   0.005    -3.673154   -.6441724
+       _cons |   6.690923   .2403153    27.84   0.000     6.219913    7.161932
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        35          35           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+. display "=== 5. Core Top 20 excl 8541: Binary High-Exposure DID (Top half vs 
+> Bottom half) ==="
+=== 5. Core Top 20 excl 8541: Binary High-Exposure DID (Top half vs Bottom half
+> ) ===
+
+. preserve
+
+. keep if core_top20 == 1
+(1,305 observations deleted)
+
+. bysort hs4_id: keep if _n == 1
+(836 observations deleted)
+
+. summarize us_exposure_2023, detail
+
+                     US Exposure (2023)
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     .0620062       .0620062
+ 5%     .0620062       .1431271
+10%     .1431271       .1443274       Obs                  19
+25%     .2030084       .1822602       Sum of wgt.          19
+
+50%     .3032161                      Mean           .3091847
+                        Largest       Std. dev.      .1626984
+75%     .3718064       .3761073
+90%      .632783       .3806906       Variance       .0264708
+95%     .7500824        .632783       Skewness        1.21993
+99%     .7500824       .7500824       Kurtosis       4.563918
+
+. local med20 = r(p50)
+
+. restore
+
+. gen byte high_exp20 = (us_exposure_2023 >= `med20')
+
+. gen double bdid_2504 = high_exp20 * post_2504
+
+. gen double bdid_iee  = high_exp20 * p_ieepa
+
+. gen double bdid_26   = high_exp20 * p_2026
+
+. reghdfe ln_export bdid_2504 tariff_eff [aw=vn_export_usa_2023] if core_top20 
+> == 1, absorb(hs4_id ym_dt) vce(cluster hs4_id)
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        855
+Absorbing 2 HDFE groups                           F(   2,     18) =       5.20
+Statistics robust to heteroskedasticity           Prob > F        =     0.0165
+                                                  R-squared       =     0.9798
+                                                  Adj R-squared   =     0.9782
+                                                  Within R-sq.    =     0.0909
+Number of clusters (hs4_id)  =         19         Root MSE        =     0.2329
+
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+   ln_export | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+   bdid_2504 |   .2006138   .2851889     0.70   0.491    -.3985458    .7997733
+  tariff_eff |  -1.523217   1.138917    -1.34   0.198    -3.915992    .8695591
+       _cons |    20.3699   .1185813   171.78   0.000     20.12077    20.61903
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. ppmlhdfe exp_musd bdid_iee bdid_26 tariff_eff if core_top20 == 1, absorb(hs4_
+> id ym_dt) vce(cluster hs4_id)
+Iteration 1:   deviance = 3.5512e+04  eps = .         iters = 4    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -2.88  P   
+Iteration 2:   deviance = 1.8810e+04  eps = 8.88e-01  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -3.82      
+Iteration 3:   deviance = 1.7830e+04  eps = 5.49e-02  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.32      
+Iteration 4:   deviance = 1.7802e+04  eps = 1.59e-03  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.45      
+Iteration 5:   deviance = 1.7802e+04  eps = 4.89e-06  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.45      
+Iteration 6:   deviance = 1.7802e+04  eps = 7.12e-11  iters = 2    tol = 1.0e-0
+> 5                                                                            
+>    min(eta) =  -4.45   S  
+Iteration 7:   deviance = 1.7802e+04  eps = 1.26e-16  iters = 2    tol = 1.0e-0
+> 7                                                                            
+>    min(eta) =  -4.45   S O
+-------------------------------------------------------------------------------
+> -----------------------------
+(legend: p: exact partial-out   s: exact solver   h: step-halving   o: epsilon 
+> below tolerance)
+Converged in 7 iterations and 18 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =        855
+Absorbing 2 HDFE groups                           Residual df     =         18
+Statistics robust to heteroskedasticity           Wald chi2(3)    =      29.21
+Deviance             =  17801.95972               Prob > chi2     =     0.0000
+Log pseudolikelihood = -11560.25305               Pseudo R2       =     0.9563
+
+Number of clusters (hs4_id) =         19
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    bdid_iee |   .0245035   .1775991     0.14   0.890    -.3235843    .3725913
+     bdid_26 |   -.490104   .4616434    -1.06   0.288    -1.394908    .4147004
+  tariff_eff |  -2.974252   1.053069    -2.82   0.005    -5.038229    -.910275
+       _cons |   6.911623   .1559509    44.32   0.000     6.605965    7.217281
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+end of do-file

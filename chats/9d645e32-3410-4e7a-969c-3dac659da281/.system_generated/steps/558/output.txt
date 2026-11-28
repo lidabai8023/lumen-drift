@@ -1,0 +1,97 @@
+Command exited with code 0.
+
+Command output:
+[Panel] Loading Census trade data: C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\raw\census_vn_hs85_monthly.csv
+[Panel] Merged US import controls, China duties & tariff wedge from C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\raw\census_controls_hs85_hs4_monthly.csv
+[Panel] Built balanced HS4 panel: 2160 obs (48 codes x 45 months, 2023-01..2026-09) -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\processed\panel_hs85_monthly.csv
+
+[Diagnostic] Top 20 by Census 2023 vs Comtrade 2023 (mirror ratio):
+ hs4  rank_by_usa_2023  rank_by_census_2023  vn_export_usa_2023  vn_census_usa_2023  cen_com_ratio
+8517                 1                    1        1.791803e+10        1.756865e+10           0.98
+8541                 2                    2        6.500813e+09        4.889881e+09           0.75
+8518                 7                    3        8.498270e+08        3.576945e+09           4.21
+8525                 6                    4        9.807497e+08        2.024129e+09           2.06
+8528                 3                    5        2.235377e+09        1.592068e+09           0.71
+8544                 4                    6        1.392181e+09        1.564167e+09           1.12
+8504                 5                    7        1.302372e+09        1.506539e+09           1.16
+8542                 8                    8        7.593726e+08        1.358473e+09           1.79
+8508                10                    9        6.866965e+08        6.984470e+08           1.02
+8507                 9                   10        6.912721e+08        6.952587e+08           1.01
+8501                11                   11        4.852701e+08        5.744097e+08           1.18
+8543                17                   12        1.614168e+08        5.707289e+08           3.54
+8537                12                   13        3.283277e+08        3.876517e+08           1.18
+8531                18                   14        1.522504e+08        3.779088e+08           2.48
+8536                13                   15        2.503104e+08        2.954835e+08           1.18
+8523                19                   16        1.463573e+08        2.347747e+08           1.60
+8502                14                   17        2.169037e+08        2.098990e+08           0.97
+8526                15                   18        2.099988e+08        1.775416e+08           0.85
+8529                16                   19        1.689849e+08        1.768632e+08           1.05
+8527                34                   20        5.857667e+06        1.573507e+08          26.86
+
+=== Baseline TWFE: Top 20 excl 8541 (N=855, R2_within=0.2381) ===
+                  coef      se       t    pval
+tpu_x_exp_lag0  0.2599  0.1542  1.6854  0.0923
+tpu_x_exp_lag1  0.0197  0.0912  0.2160  0.8290
+tpu_x_exp_lag2  0.1267  0.1178  1.0755  0.2825
+tpu_x_exp_lag3  0.0101  0.1273  0.0794  0.9368
+tariff_eff     -0.9091  2.0164 -0.4509  0.6522
+ln_us_imp_row   0.7849  0.4973  1.5783  0.1149
+
+=== Baseline TWFE: All Active excl 8541 (N=2115, R2_within=0.0866) ===
+                  coef      se       t    pval
+tpu_x_exp_lag0 -0.2534  0.2467 -1.0271  0.3045
+tpu_x_exp_lag1 -0.1371  0.1075 -1.2757  0.2022
+tpu_x_exp_lag2  0.2519  0.1435  1.7561  0.0792
+tpu_x_exp_lag3  0.5463  0.3506  1.5581  0.1194
+tariff_eff      6.4195  4.1599  1.5432  0.1229
+ln_us_imp_row   0.3707  0.3713  0.9982  0.3183
+[Output] Saved regression tables -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\output\tables\baseline_twfe.csv
+[Panel] Merged US import controls, China duties & tariff wedge from C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\raw\census_controls_hs85_hs6_monthly.csv
+[Panel] Built balanced HS6 panel: 11520 obs (256 codes x 45 months, 2023-01..2026-09) -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\processed\panel_hs85_hs6_monthly.csv
+
+[Diagnostic] Top 20 by Census 2023 vs Comtrade 2023 (mirror ratio):
+   hs6  rank_by_usa_2023  rank_by_census_2023  vn_export_usa_2023  vn_census_usa_2023  cen_com_ratio
+851762                 1                    1        9.376590e+09        1.051516e+10           1.12
+851713                 2                    2        7.107455e+09        6.423373e+09           0.90
+854143                 3                    3        6.438680e+09        4.704855e+09           0.73
+851830                31                    4        1.320586e+08        2.578387e+09          19.52
+850440                 4                    5        1.196105e+09        1.407627e+09           1.18
+852589                 6                    6        7.623037e+08        1.366255e+09           1.79
+854231                 7                    7        7.253908e+08        1.311810e+09           1.81
+852872                 5                    8        1.129930e+09        1.103711e+09           0.98
+851822                23                    9        1.931956e+08        7.151331e+08           3.70
+850811                 8                   10        6.626230e+08        6.964889e+08           1.05
+854430                10                   11        5.905072e+08        6.495457e+08           1.10
+852550                75                   12        1.205281e+07        6.266172e+08          51.99
+854442                12                   13        4.542690e+08        5.529118e+08           1.22
+854370                28                   14        1.551634e+08        4.876251e+08           3.14
+853710                15                   15        3.280786e+08        3.770194e+08           1.15
+852852                17                   16        2.913007e+08        3.153611e+08           1.08
+851779                 9                   17        6.450826e+08        3.000013e+08           0.47
+853120               116                   18        1.457445e+06        2.895167e+08         198.65
+850720                20                   19        2.197239e+08        2.556891e+08           1.16
+850760                14                   20        3.901958e+08        2.458782e+08           0.63
+
+=== Baseline TWFE: Top 20 excl 8541 (N=900, R2_within=-0.2175) ===
+                  coef      se       t    pval
+tpu_x_exp_lag0  0.1277  0.0941  1.3572  0.1751
+tpu_x_exp_lag1 -0.0410  0.0936 -0.4374  0.6619
+tpu_x_exp_lag2  0.1572  0.1173  1.3406  0.1804
+tpu_x_exp_lag3 -0.6751  0.3876 -1.7420  0.0819
+tariff_eff     -1.6832  2.3876 -0.7049  0.4810
+ln_us_imp_row   0.4044  0.3037  1.3315  0.1834
+
+=== Baseline TWFE: All Active excl 8541 (N=11520, R2_within=0.1121) ===
+                   coef      se       t    pval
+tpu_x_exp_lag0   0.4480  0.1637  2.7365  0.0062
+tpu_x_exp_lag1  -0.1053  0.1466 -0.7181  0.4727
+tpu_x_exp_lag2   0.0477  0.1587  0.3003  0.7640
+tpu_x_exp_lag3  -0.6977  0.2517 -2.7720  0.0056
+tariff_eff      23.5216  2.4727  9.5125  0.0000
+ln_us_imp_row    0.2298  0.1096  2.0972  0.0360
+[Output] Saved regression tables -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\output\tables\baseline_twfe_hs6.csv
+[OK] HS4 controls: 2160 rows, cn_calc_duties sum = 47.725 B
+[Check] HS6 us_imp_china max diff on overlap: 0.0
+[OK] Updated HS6 controls: 13259 rows, cn_calc_duties sum = 47.491 B
+[OK] Saved Apparel HS6 panel: 9450 rows, cols: ['hs6', 'ym', 'customs_value', 'calc_duties', 'tariff_eff'] ... string cols: [1, 2, 19, 20, 21]
+[OK] Final HS85 string cols: [1, 2, 13, 16]

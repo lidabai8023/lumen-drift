@@ -1,0 +1,65 @@
+[TPU] Downloading https://www.matteoiacoviello.com/tpu_files/tpu_web_latest.xlsx ...
+[TPU] Saved raw Excel (298,913 bytes) -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\raw\tpu_web_latest.xlsx
+[TPU] Sheet names: ['ReadMe', 'Series_description', 'TPU_MONTHLY', 'TPU_QUARTERLY', 'TPU_DAILY']
+[TPU] Sheet 'ReadMe' shape=(12, 1), cols=['(1) TPU_MONTHLY']
+                                     (1) TPU_MONTHLY
+0                                          Contains:
+1                      DATE - monthly from 1985-2020
+2  N7 - total number of articles across 7 major n...
+3  TPU_RAW - raw count of TPU-related newspaper a...
+4  TPU_SHARE - percent share of TPU newspaper art...
+[TPU] Sheet 'Series_description' shape=(4, 1), cols=['Description of the series']
+                           Description of the series
+0                                                NaN
+1  TPU : The trade policy uncertainty index (TPU)...
+2  Cite as: Caldara,  Dario,  Matteo Iacoviello, ...
+3  The search terms are: (("tariff*" OR "import d...
+[TPU] Sheet 'TPU_MONTHLY' shape=(802, 5), cols=['DATE', 'N7', 'TPU_RAW', 'TPU_SHARE', 'TPU']
+        DATE     N7  TPU_RAW  TPU_SHARE        TPU
+0 1960-01-01  40817       74   0.001813  18.129701
+1 1960-02-01  37415       43   0.001149  11.492717
+2 1960-03-01  41378       63   0.001523  15.225482
+3 1960-04-01  40450       73   0.001805  18.046972
+4 1960-05-01  42316       75   0.001772  17.723792
+[TPU] Selected monthly sheet 'TPU_MONTHLY': 1960-01 to 2026-10 (802 months)
+[TPU] Saved cleaned monthly TPU -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\processed\tpu_monthly.csv
+     ym        tpu     tpu_z
+2025-11 342.788766  0.434131
+2025-12 308.280991  0.282709
+2026-01 410.757946  0.732384
+2026-02 383.968181  0.614829
+2026-03 269.076040  0.110675
+2026-04 197.286446 -0.204343
+2026-05 200.028074 -0.192313
+2026-06 187.328222 -0.248041
+2026-07 194.906815 -0.214785
+2026-08 209.964413 -0.148711
+2026-09 260.757130  0.074171
+2026-10 217.940835 -0.113710
+
+[Comtrade] Fetching 2023 Vietnam HS85 (4-digit) exports to World (0) and USA (842)...
+[Comtrade] Rows returned: 94 (saved -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\raw\comtrade_vn_hs85_2023.json)
+[Comtrade] Saved 2023 US_Exposure table (48 HS4 codes) -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\processed\comtrade_2023_us_exposure.csv
+
+[Comtrade] Top 20 HS85 4-digit products by 2023 Vietnam->USA exports:
+ rank_by_usa_2023 cmdCode  usa_bn  world_bn  us_exp_pct                                                                                                                                                                                                                                                             hs4_desc
+                1    8517  17.918    52.107       34.39 8517 - Telephone sets, including smartphones and other telephones for cellular/wireless networks; other apparatus for the transmission or reception of voice, images or other data (including wired/wireless networks), excluding items of 8443, 8525, 8527, or 8528
+                2    8541   6.501     8.671       74.97          8541 - Semiconductor devices (e.g. diodes, transistors, semiconductor based transducers); including photovoltaic cells assembled or not in modules or panels, light-emitting diodes (LED) assembled with other LEDs or not, mounted piezo-electric crystals
+                3    8528   2.235     6.012       37.18                                    8528 - Monitors and projectors, not incorporating television reception apparatus; reception apparatus for television, whether or not incorporating radio-broadcast receivers or sound or video recording or reproducing apparatus
+                4    8544   1.392     6.858       20.30                                               8544 - Insulated wire, cable and other electric conductors, connector fitted or not; optical fibre cables of individually sheathed fibres, whether or not assembled with electric conductors or fitted with connectors
+                5    8504   1.302     3.463       37.61                                                                                                                                                                                      8504 - Electric transformers, static converters (e.g. rectifiers) and inductors
+                6    8525   0.981     6.795       14.43                                     8525 - Transmission apparatus for radio-broadcasting or television, whether or not incorporating reception apparatus or sound recording or reproducing apparatus; television cameras, digital cameras and video camera recorders
+                7    8518   0.850     2.580       32.94    8518 - Microphones and their stands; loudspeakers, mounted or not in their enclosures; headphones and earphones, combined or not with a microphone, and sets of a microphone and one or more loudspeakers; audio-frequency and electric sound amplifiers and sets
+                8    8542   0.759    12.247        6.20                                                                                                                                                                                                                                8542 - Electronic integrated circuits
+                9    8507   0.691     2.253       30.68                                                                                                                                                           8507 - Electric accumulators, including separators therefor; whether or not rectangular (including square)
+               10    8508   0.687     1.085       63.28                                                                                                                                                                                                                                               8508 - Vacuum cleaners
+               11    8501   0.485     1.600       30.32                                                                                                                                                                                                    8501 - Electric motors and generators (excluding generating sets)
+               12    8537   0.328     0.862       38.07                                                                      8537 - Boards, panels, consoles, desks, cabinets, bases with apparatus of heading no. 8535, 8536 for electricity control and distribution, (other than switching apparatus of heading no. 8517)
+               13    8536   0.250     1.145       21.86                               8536 - Electrical apparatus for switching, protecting electrical circuits, for making connections to or in electrical circuits, for a voltage not exceeding 1000 volts; connectors for optical fibres, optical fibre bundles or cables
+               14    8502   0.217     0.289       75.01                                                                                                                                                                                                                8502 - Electric generating sets and rotary converters
+               15    8526   0.210     0.813       25.84                                                                                                                                                                          8526 - Radar apparatus, radio navigational aid apparatus and radio remote control apparatus
+               16    8529   0.169     1.181       14.31                                                                                                                                           8529 - Transmission apparatus; parts suitable for use solely or principally with the apparatus of heading no. 8524 to 8528
+               17    8543   0.161     0.452       35.68                                                                                                                                           8543 - Electrical machines and apparatus; having individual functions, not specified or included elsewhere in this chapter
+               18    8531   0.152     0.618       24.64                                                                                                    8531 - Signalling apparatus; electric sound or visual (e.g. bells, sirens, indicator panels, burglar or fire alarms), excluding those of heading no. 8512 or 8530
+               19    8523   0.146     0.803       18.23   8523 - Discs, tapes, solid-state non-volatile storage devices, smart cards and other media for the recording of sound or of other phenomena, whether or not recorded, including matrices and masters for the production of discs, excluding products of Chapter 37
+               20    8512   0.103     0.387       26.47                                                                        8512 - Lighting or visual signalling equipment (excluding articles of heading no. 8539), windscreen wipers, defrosters and demisters; electrical, of a kind used for cycles or motor vehicles

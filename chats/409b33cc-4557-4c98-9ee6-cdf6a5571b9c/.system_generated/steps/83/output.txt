@@ -1,0 +1,13 @@
+Command exited with code 1.
+
+Command output:
+[Census] Matched Vietnam: CTY_CODE=5520, CTY_NAME=VIETNAM
+[Census] Fetching Vietnam HS4 imports (2023-01 to 2023-12)...
+Traceback (most recent call last):
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\02_fetch_census_api.py", line 127, in <module>
+    fetch_vietnam_hs85_monthly(args.key)
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\02_fetch_census_api.py", line 94, in fetch_vietnam_hs85_monthly
+    r.raise_for_status()
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\.venv\Lib\site-packages\requests\models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://api.census.gov/data/timeseries/intltrade/imports/hs?get=I_COMMODITY%2CI_COMMODITY_SDESC%2CCON_VAL_MO%2CCAL_DUT_MO%2Ctime&COMM_LVL=HS4&CTY_CODE=5520&time=from+2023-01+to+2023-12&key=bab7896c07b4b43d8ba01a8e6cc6dbc2c2728f54

@@ -1,0 +1,3 @@
+Created At: 2026-11-27T20:10:13+08:00
+Completed At: 2026-11-27T20:10:17+08:00
+Made 1 replacement in C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\06_stata_analysis.do starting at line 294 (+71/-0 lines).

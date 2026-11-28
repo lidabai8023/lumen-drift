@@ -1,0 +1,34 @@
+>     title("500-Iteration Permutation Placebo Test (Baseline WLS)", size(medsm
+> all)) ///
+>     subtitle("True beta_0 = `b0_str' (One-sided p = `p_one', Two-sided p = `p
+> _two')", size(small)) ///
+>     scheme(s2color)
+
+. graph export "`fig'\stata_fig3_permutation_placebo.png", width(1600) replace
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\stata_fig3_permutation_placebo.png not found)
+file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\stata_fig3_permutation_placebo.png saved as PNG format
+
+. 
+. use "`proc'\panel_hs85_monthly.dta", clear
+
+. 
+. log close
+      name:  <unnamed>
+       log:  C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-
+> research\scripts\06_stata_analysis.log
+  log type:  text
+ closed on:  27 Nov 2026, 20:11:36
+-------------------------------------------------------------------------------
+
+Name                               Length LastWriteTime      
+----                               ------ -------------      
+dynamic_beta_top20.png              53357 2026/11/27 18:34:11
+stata_fig1_facts.png               195697 2026/11/27 20:11:09
+stata_fig2_dynamic_beta.png         96620 2026/11/27 20:11:11
+stata_fig3_permutation_placebo.png 122189 2026/11/27 20:11:36
+
+

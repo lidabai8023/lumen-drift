@@ -1,0 +1,18 @@
+Created At: 2026-11-27T22:11:54+08:00
+Completed At: 2026-11-27T22:11:58+08:00
+## Query 1 [text] event_study_monthly
+研究总文档.md
+  100:   - 核心图形：`stata_fig1_facts.png`（特征事实双轴图）、`did_fig1_event_study.png`（季度事件研究图）、`did_fig1_event_study_monthly.png`（逐月事件研究图）、`did_fig2_permutation.png`（300 次置换安慰剂图）
+
+## Query 2 [text] did_fig1_event_study
+output/tables/实证结果中文汇总表.md
+  42:    - **`暴露度 × IEEPA 冲击期 = +1.1514*`**：在把真实关税涨跌扣掉之后，2025 年 4–12 月高暴露度电子品比低暴露度品出现了明显的“超额抢出口脉冲”（以均值暴露度 30.9% 计，相对拉升约 $e^{1.1514 \times 0.309}-1 \approx 42.7\%$；而在季度事件研究图 `did_fig1_event_study.png` 中，**2025Q2 为 `+1.1396**`、2025Q3 更是达到 `+1.4780*...
+  109: 3. （附注：此时“有效税率”为正，是因为 2023–2024 年还没有任何额外关税，平均税率只有不到 0.6%，纯属常规 MFN 微小品目结构变化所致。）这与图 1（`did_fig1_event_study.png`）里 2023Q1–2024Q2 全程平直的结果一致，证明**高暴露与低暴露品在冲击前本来不存在不同趋势**，再加上随机打乱暴露度 300 次的置换检验图 `did_fig2_permutation.png`（$p=0.030$），彻底排除了巧合的可能。
+scripts/07_stata_did_analysis.do
+  113: graph export "`fig'\did_fig1_event_study.png", width(1800) replace
+scripts/07_stata_did_analysis.log
+  439: . graph export "`fig'\did_fig1_event_study.png", width(1800) replace
+  442:     > \output\figures\did_fig1_event_study.png saved as PNG format
+研究总文档.md
+  100:   - 核心图形：`stata_fig1_facts.png`（特征事实双轴图）、`did_fig1_event_study.png`（季度事件研究图）、`did_fig1_event_study_monthly.png`（逐月事件研究图）、`did_fig2_permutation.png`（300 次置换安慰剂图）
+  127: | **第 4 章 实证结果** | Slide 11–15（~9 min） | 表 1 基准五列递进（揭示为何简单两期会正负抵消）→ 图 2 事件研究图（`did_fig1_event_study.png` 平行趋势 + 25Q2–Q3 冲高 + 26 降温，辅以逐月图）→ 表 2 机制与异质性（豁免核心品早期抢跑 `+0.7056***` / 整机与零件）→ 表 3 稳健性（剔 `8517`/剔春节/缩尾/含 `8541` 反面对比）→ 表 4 & 图 3 安慰剂检验（2...

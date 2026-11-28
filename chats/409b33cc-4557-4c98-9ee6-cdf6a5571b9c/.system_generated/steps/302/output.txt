@@ -1,0 +1,22 @@
+Created At: 2026-11-27T21:41:32+08:00
+Completed At: 2026-11-27T21:41:36+08:00
+The search for ""Rotunno" "Trade Policy and Jobs in Vietnam" empirical strategy continuous DID exposure" returned the following summary:
+In the research paper **"Trade Policy and Jobs in Vietnam: The Unintended Consequences of US–China Tariffs"** (co-authored by Lorenzo Rotunno, Sanchari Roy, Anri Sakakibara, and Pierre-Louis Vézina)[1], the empirical strategy utilizes a **difference-in-differences (DiD)** framework to evaluate how US tariff hikes on China (the 2018–2019 trade war) acted as an exogenous shock to export opportunities and labor markets in Vietnam[1][2].
+
+### 1. Identification Strategy & Treatment Definition
+To isolate the causal impact of the trade shock on Vietnamese firms, the authors map product-level US tariffs on China to the pre-treatment product portfolios of individual Vietnamese firms using detailed manufacturing census data (Vietnam Enterprise Survey - VES)[3]. 
+
+While the baseline specification defines a binary treatment threshold (e.g., classifying "treated" firms as those facing an average firm-level tariff hike above the 15% product-level average based on their pre-2018 production structure), the paper also implements **continuous DiD exposure** metrics[3]:
+* **Continuous Treatment:** Instead of relying solely on a dummy variable for whether a firm crosses a specific tariff cutoff, the empirical strategy incorporates a **continuous measure of firm-level exposure** defined by the exact magnitude of the average tariff hike faced across the products they manufacture[3].
+
+### 2. Why Continuous Treatment is Used
+* **Capturing Intensity of Exposure:** Not all affected firms experienced the same degree of trade diversion pressure. A continuous exposure variable exploits the full variance in tariff rates (such as 15% vs. 25% tariff tiers applied by the US on various Chinese imports)[2].
+* **Robustness Check:** The authors note that utilizing a continuous tariff treatment yields results consistent with and supportive of their threshold-based baseline specifications (showing significant relative expansion in export product scopes, formal job creation, and working hours for more exposed firms)[3][4].
+
+Sources:
+[1] [exeter.ac.uk](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnQDsfPrsBLobUuaYQjruGQtG1h_ntKWIG5EP_kRdtGBpcF20uLoaf8mrLt5ZGT5XfWqyKq9_xG3dAr8W5a-pb87LSyZW_Ip2EkOkxV6xMRpfgtipONZsk3CCchk-vNdhvVb23wQDF9ggA99OIBDMKbtoACLklqu23YYTCvIMoAU-nfOLblInO5K1_XTpa32Cyed6HdUq34XFJgJ_DzLVTEyzCQQSK1P5-zAxMcB4yqzq_IG3Sbd-q-MufMRK5Xd8QY_aAfnE=)
+[2] [oup.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1SIPvI_FQcXvcDHx5j9s5WzJmeX4--KpiSa0dQovkBUX2rygjzVN24sov_thCeFJ6_hpgxnBzDY5yEl6al8aJKNbP2oFpdNl8na3UglPlVLZA06u9Nn_Ij-4-UXqjtn9amzqRdBM9EyY86AeYMy6VHzu1jIwrw48qK22B_DxE3oKzcA==)
+[3] [oup.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1SIPvI_FQcXvcDHx5j9s5WzJmeX4--KpiSa0dQovkBUX2rygjzVN24sov_thCeFJ6_hpgxnBzDY5yEl6al8aJKNbP2oFpdNl8na3UglPlVLZA06u9Nn_Ij-4-UXqjtn9amzqRdBM9EyY86AeYMy6VHzu1jIwrw48qK22B_DxE3oKzcA==)
+[4] [wto.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFR1_TythxktX5rrfzO99opjwL3ZO0-HZxUnH_sqzATZwn6rfMHPP8jusCwCAHCd10as_EPEGMbgtIA9kyYkXwddFCpzOYYIotsio8t77kboLx_JnBk1BrKtvOHMaZaT1nV42vVrYm4GGWyKXOY163Xn81xUMX2A8meTu37kGDPZil4kigrARseAe0=)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

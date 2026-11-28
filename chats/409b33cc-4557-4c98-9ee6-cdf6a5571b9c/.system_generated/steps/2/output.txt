@@ -1,0 +1,14 @@
+Created At: 2026-11-27T16:43:52+08:00
+Completed At: 2026-11-27T16:43:54+08:00
+Command exited with code 0.
+
+Command output:
+
+Name                   LastWriteTime       Mode  
+----                   -------------       ----  
+agy-fast               2026/11/26 14:59:29 d-----
+local-computer-control 2026/11/6 13:04:20  d-----
+obsidian-prism         2026/11/27 16:42:43 d-----
+tstack                 2026/11/22 11:18:37 d-----
+
+

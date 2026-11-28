@@ -1,0 +1,28 @@
+Created At: 2026-11-27T18:13:04+08:00
+Completed At: 2026-11-27T18:13:13+08:00
+The search for "site:api.census.gov "intltrade/imports/hs" CAL_DUT_MO example" returned the following summary:
+An example API call to the U.S. Census Bureau's International Trade Imports by Harmonized System (HS) endpoint[1] incorporating `CAL_DUT_MO` (Imports for Consumption, Calculated Duty)[2] looks like this[3][4]:
+
+```http
+https://api.census.gov/data/timeseries/intltrade/imports/hs?get=I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO,CAL_DUT_MO&time=2024-01&key=YOUR_KEY_GOES_HERE
+```[5][3][2]
+
+### Breakdown of the query:
+* **Endpoint (`/data/timeseries/intltrade/imports/hs`)**: Specifies monthly U.S. imports broken down by Harmonized System (HS) commodity codes[1].
+* **`get=...`**: Specifies the variables to retrieve[4]:
+  * `I_COMMODITY`: The HS commodity code[6].
+  * `I_COMMODITY_LDESC`: Long description of the commodity[5].
+  * `GEN_VAL_MO`: General imports value for the month.
+  * `CAL_DUT_MO`: Imports for consumption, calculated duty for the month[2].
+* **`time=2024-01`**: Filters the results for January 2024 (note: data format requires `YYYY-MM`)[6].
+* **`key=YOUR_KEY_GOES_HERE`**: Your personal Census Bureau API key (required for all queries)[3].
+
+Sources:
+[1] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHbVcjT-1pquXmY-o2SBNONYiJa4RuEZUSwNM7LD7uwkQN92kRIQkDJm5v-aAT9y38cbhxin-gwCJCGMtjT2sDheoQEKMwadjZ_MryxLdBmcjT2LnTyASebzheSXMmvI5sxCS2a2OSu0gpQK9PXYU1IdoYEVwIr)
+[2] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1OaMF3YxJIgwmup1ybpNaq9YvgJ2PIgwYcX1sytpQVTM-Ke7Z4hGZdAcG82axMs5zB_Uoxg8XxN10uXHZH3gl_par-1sWwdRGtnMg3ObnHEVH7_tAZxK__-m4dquAFrzHLTcEoX3hdatr8myL8HbHtqkRpL3ksXd7Ipz5eXgpQuEjmnI=)
+[3] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEdXYE8As9QHf66y4Gcmf-o4nvSzGOg2IWN4h6ChQaGiklI9iDVc5gjPe2UJI41E7pUGXwhOHtOy6K51CIXM_27s2fNcDJlla5D75-EreIazLCF7hPs_YIwEag1G5P88Gwy22GV3fuKYpNX_GyNtqcK_sdFNgfffb7RbIq9Rwij)
+[4] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHst5ygsHAV0NeuvNeT8GBcmLSs0miCIUVApgEyLWWb-wHZ5BfIxkdTUZFeZdVdbmJIDAgPoB1DO4K9Xjyzifg_Nxn_05_tzNr0tvf6wF4k9s7fYBfyJABMx9knGtiWUL11ihW3X9KSSpc0KYPLTYgYfgXDaf-zN9Ou586naG5KOv0b33GW-uBWEOApK_ht-ANBs-em)
+[5] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHkwNLkG5pJrOOG0s0_CJbQay2_9EcQjke7dfq1BfufuVvq40aaho4SJjo7JLdz19RfPBolIrZguDG_fR25cj5uTP_U0DB563K_9wudKEaPZCvn5U6iMiYz1uNN0_dOkUu91gwdFzMa_qOTk31XwvUHX8DucSHc4FQKkWzClR3-0HsidSOAWL8PlnsuGpWeEHNlKvmByA==)
+[6] [github.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0XAqZCooPqCpa-Tqn_kuDAFxmMbiKn__EZc3KagyssIQ8pTgiyHLuNrPcj9XVjAT_L63nztbSpvSqq8ZjUiwHW1-TVHCajku7CKx1BPW5ANLGXHWWeUFPne4JMuAbwHIsxo_KtcsfbE7NcpqFPxGM96IG7MZnVgi-B9hhV72R9I1pXDhtWe438goh603GcG9iLpKT1m_pNT0xDiPOB2TNH2TErQ-xHfnHHWHK1izFjOA=)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

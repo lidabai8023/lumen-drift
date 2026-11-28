@@ -1,0 +1,80 @@
+> onics-research\output\tables\stata_table1_baseline.rtf)
+
+. 
+. *----------------------------------------------------------------------------
+> ---
+. * 6. Figure 2: Dynamic Coefficients Plot (WLS vs PPML)
+. *----------------------------------------------------------------------------
+> ---
+. coefplot ///
+>     (m3, label("Baseline WLS") mcolor(navy) ciopts(lcolor(navy))) ///
+>     (m5, label("PPML") mcolor(cranberry) ciopts(lcolor(cranberry))), ///
+>     keep(tpu_x_exp_lag0 tpu_x_exp_lag1 tpu_x_exp_lag2 tpu_x_exp_lag3) ///
+>     vertical yline(0, lcolor(gs8) lpattern(dash)) ///
+>     coeflabels(tpu_x_exp_lag0 = "t (Current)" ///
+>                tpu_x_exp_lag1 = "t-1" ///
+>                tpu_x_exp_lag2 = "t-2" ///
+>                tpu_x_exp_lag3 = "t-3") ///
+>     ytitle("Coefficient on TPU_z x US_Exposure") ///
+>     title("Dynamic Effects of Pure TPU (95% CI, Clustered by HS4)", size(meds
+> mall)) ///
+>     legend(position(6) cols(2)) scheme(s2color)
+
+. graph export "`fig'\stata_fig2_dynamic_beta.png", width(1600) replace
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\stata_fig2_dynamic_beta.png not found)
+file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\stata_fig2_dynamic_beta.png saved as PNG format
+
+. 
+. *----------------------------------------------------------------------------
+> ---
+. * 7. Table 2: Heterogeneity Analysis
+. *----------------------------------------------------------------------------
+> ---
+. eststo clear
+
+. 
+. preserve
+
+. keep if is_active_1m == 1 & excl_8541 == 1
+(585 observations deleted)
+
+. bysort hs4_id: keep if _n == 1
+(1,540 observations deleted)
+
+. summarize us_exposure_2023, detail
+
+                     US Exposure (2023)
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%     .0010907       .0010907
+ 5%     .0078689       .0078689
+10%     .0199554       .0170805       Obs                  35
+25%     .1431271       .0199554       Sum of wgt.          35
+
+50%     .2647482                      Mean           .2952824
+                        Largest       Std. dev.      .2095208
+75%     .3806906        .632783
+90%      .632783       .7000976       Variance       .0438989
+95%     .7158093       .7158093       Skewness        .593134
+99%     .7500824       .7500824       Kurtosis       2.583598
+
+. local med_exp = r(p50)
+
+. restore
+
+. 
+. gen byte high_exp = (us_exposure_2023 >= `med_exp')
+
+. gen byte is_exempt_core = inlist(hs4, "8517", "8523", "8542")
+
+. gen byte is_finished_eq = inlist(hs4, "8517", "8528", "8525", "8518", "8508",
+>  "8502", "8526", "8543", "8531", "8512")
+expression too long
+r(130);
+
+end of do-file
+r(130);

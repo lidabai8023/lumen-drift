@@ -1,0 +1,32 @@
+Created At: 2026-11-27T22:20:50+08:00
+Completed At: 2026-11-27T22:20:54+08:00
+Command exited with code 0.
+
+Command output:
+=== PYTHON ENVS ===
+C:\Users\Mayn\AppData\Local\Programs\Python\Python312\python.exe
+C:\Users\Mayn\AppData\Local\Microsoft\WindowsApps\python.exe
+Get-ChildItem : A parameter cannot be found that matches parameter name 'maxdepth'.
+At line:4 char:35
++ Get-ChildItem -Path C:\Users\Mayn -maxdepth 3 -Filter "python.exe" -E ...
++                                   ~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-ChildItem], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+Get-ChildItem : A parameter cannot be found that matches parameter name 'maxdepth'.
+At line:5 char:25
++ Get-ChildItem -Path C:\ -maxdepth 3 -Filter "*Stata*.exe" -ErrorActio ...
++                         ~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-ChildItem], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+Get-ChildItem : A parameter cannot be found that matches parameter name 'maxdepth'.
+At line:6 char:40
++ Get-ChildItem -Path "C:\Program Files" -maxdepth 3 -Filter "*Stata*.e ...
++                                        ~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-ChildItem], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+=== ENV CENSUS_API_KEY ===
+NOT_SET
+=== STATA IN PATH ===

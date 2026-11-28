@@ -1,0 +1,40 @@
+  5
+
+. local p_one = string(r(N)/`n_tot', "%5.3f")
+
+. count if abs(b_perm) >= abs(`true_b')
+  9
+
+. local p_two = string(r(N)/`n_tot', "%5.3f")
+
+. local b_str = string(`true_b', "%5.3f")
+
+. 
+. twoway ///
+>     (kdensity b_perm, lcolor(navy) lwidth(medthick)), ///
+>     xline(`true_b', lcolor(cranberry) lpattern(dash) lwidth(medthick)) ///
+>     xline(0, lcolor(gs10) lpattern(dot)) ///
+>     xtitle("Placebo DID Surge Coefficient (2025Q2-Q3, PPML)") ///
+>     ytitle("Kernel Density") ///
+>     title("Permutation Placebo Test (`n_tot' Random Shuffles, PPML DID)", siz
+> e(medsmall)) ///
+>     subtitle("True Surge Coef = `b_str' (One-sided p = `p_one', Two-sided p =
+>  `p_two')", size(small)) ///
+>     scheme(s2color)
+
+. graph export "`fig'\did_fig2_permutation.png", width(1600) replace
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\did_fig2_permutation.png not found)
+file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\did_fig2_permutation.png saved as PNG format
+
+. 
+. log close
+      name:  <unnamed>
+       log:  C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-
+> research\scripts\07_stata_did_analysis.log
+  log type:  text
+ closed on:  27 Nov 2026, 20:36:22
+-------------------------------------------------------------------------------

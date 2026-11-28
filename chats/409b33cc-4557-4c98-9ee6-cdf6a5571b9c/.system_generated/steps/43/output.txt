@@ -1,0 +1,20 @@
+Created At: 2026-11-27T18:13:05+08:00
+Completed At: 2026-11-27T18:13:15+08:00
+Command exited with code 1.
+
+Command output:
+At line:1 char:220
++ ... ntigravity\scratch\vietnam-tpu-electronics-research\.venv" && "C:\Use ...
++                                                                ~~
+The token '&&' is not a valid statement separator in this version.
+At line:1 char:223
++ ... h\.venv" && "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-el ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Expressions are only allowed as the first element of a pipeline.
+At line:1 char:322
++ ... etnam-tpu-electronics-research\.venv\Scripts\pip.exe" install pandas  ...
++                                                           ~~~~~~~
+Unexpected token 'install' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+ 

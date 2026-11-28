@@ -1,0 +1,19 @@
+{
+  "research_dirs": [
+    {
+      "name": "vietnam-tpu-electronics-research",
+      "source": "~/.gemini/antigravity/scratch/vietnam-tpu-electronics-research",
+      "target": "research/vietnam-tpu-electronics-research"
+    }
+  ],
+  "conversations": [
+    {
+      "id": "409b33cc-4557-4c98-9ee6-cdf6a5571b9c",
+      "title": "贸易政策不确定性对越南电子制造业影响研究"
+    },
+    {
+      "id": "9d645e32-3410-4e7a-969c-3dac659da281",
+      "title": "Vietnam Electronics Trade Policy Uncertainty"
+    }
+  ]
+}

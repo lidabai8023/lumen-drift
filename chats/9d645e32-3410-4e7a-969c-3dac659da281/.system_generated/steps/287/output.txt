@@ -1,0 +1,4 @@
+Command exited with code 0.
+
+Command output:
+EXITS: explore=0 s06=0 s07=0

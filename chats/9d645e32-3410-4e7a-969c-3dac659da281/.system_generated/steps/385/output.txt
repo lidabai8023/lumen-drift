@@ -1,0 +1,14 @@
+Created At: 2026-11-28T10:24:58+08:00
+Completed At: 2026-11-28T10:25:00+08:00
+Command exited with code 1.
+
+Command output:
+
+Source                                                          
+------                                                          
+C:\Users\Mayn\AppData\Local\Programs\Python\Python312\python.exe
+C:\Users\Mayn\AppData\Local\Microsoft\WindowsApps\python.exe    
+                                                                
+                                                                
+
+

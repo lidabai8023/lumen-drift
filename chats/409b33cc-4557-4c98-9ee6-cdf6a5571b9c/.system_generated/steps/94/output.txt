@@ -1,0 +1,37 @@
+Command exited with code 0.
+
+Command output:
+[Census] Matched Vietnam: CTY_CODE=5520, CTY_NAME=VIETNAM
+[Census] Fetching Vietnam HS4 imports (2023-01 to 2023-12)...
+[Census] Fetching Vietnam HS4 imports (2024-01 to 2024-12)...
+[Census] Fetching Vietnam HS4 imports (2025-01 to 2025-12)...
+[Census] Fetching Vietnam HS4 imports (2026-01 to 2026-11)...
+[Census] Saved 2124 HS85 rows (48 HS4 codes, 2023-01 to 2026-09) -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\raw\census_vn_hs85_monthly.csv
+[Panel] Loading Census trade data: C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\raw\census_vn_hs85_monthly.csv
+[Panel] Built balanced panel: 2160 obs (48 HS4 x 45 months, 2023-01..2026-09) -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\data\processed\panel_hs85_monthly.csv
+
+=== Baseline TWFE: Top 20 HS85 (N=900, R2_within=-0.2885) ===
+                  coef      se       t    pval
+tpu_x_exp_lag0  0.1105  0.2017  0.5475  0.5842
+tpu_x_exp_lag1 -0.1444  0.1001 -1.4430  0.1494
+tpu_x_exp_lag2  0.0963  0.0934  1.0315  0.3026
+tpu_x_exp_lag3 -0.2939  0.3668 -0.8012  0.4232
+tariff_eff     -1.6401  2.7105 -0.6051  0.5453
+[Plot] Saved dynamic coefficient plot -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\output\figures\dynamic_beta_top20.png
+
+=== Baseline TWFE: Top 15 HS85 (N=675, R2_within=-0.0473) ===
+                  coef      se       t    pval
+tpu_x_exp_lag0  0.1590  0.2214  0.7182  0.4729
+tpu_x_exp_lag1 -0.0993  0.0998 -0.9957  0.3198
+tpu_x_exp_lag2  0.0736  0.1004  0.7337  0.4634
+tpu_x_exp_lag3 -0.2980  0.3670 -0.8120  0.4171
+tariff_eff      0.6439  2.0300  0.3172  0.7512
+
+=== Baseline TWFE: All HS85 (N=2160, R2_within=0.0698) ===
+                  coef      se       t    pval
+tpu_x_exp_lag0 -0.2370  0.2136 -1.1094  0.2674
+tpu_x_exp_lag1 -0.1971  0.1001 -1.9688  0.0491
+tpu_x_exp_lag2  0.1985  0.1310  1.5154  0.1298
+tpu_x_exp_lag3  0.3326  0.3488  0.9537  0.3404
+tariff_eff      5.9943  4.2432  1.4127  0.1579
+[Output] Saved regression tables -> C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\output\tables\baseline_twfe.csv

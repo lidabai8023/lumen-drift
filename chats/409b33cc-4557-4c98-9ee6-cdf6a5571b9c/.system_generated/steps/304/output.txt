@@ -1,0 +1,38 @@
+Created At: 2026-11-27T21:41:32+08:00
+Completed At: 2026-11-27T21:41:46+08:00
+The search for ""Alessandria" "Taking stock of trade policy uncertainty" JIE empirical strategy event study frontloading" returned the following summary:
+This query refers to the paper **"Taking Stock of Trade Policy Uncertainty: Evidence from China's Pre-WTO Accession"** by George Alessandria, Shafaat Yar Khan, and Armen Khederlarian, published in the *Journal of International Economics* (JIE)[1]. 
+
+Below is an overview of how the empirical strategy, event-study approach, and frontloading (stockpiling) behavior are structured and analyzed in the paper:
+
+### 1. Context and Motivation
+The paper investigates the annual trade policy uncertainty (TPU) surrounding the U.S. Congress's renewal of China's Most-Favored-Nation (MFN) / Normal Trade Relations (NTR) status during the 1990s before China entered the WTO[2][3]. 
+* **The Puzzle:** Conventional Real Options / Dixit-Pied type models of TPU often predict that uncertainty causes firms to *pause* or *delay* investment and trade (the wait-and-see effect). 
+* **The Reality:** Instead, looking at monthly data, the authors find that trade sharply **frontloads** (surges) in anticipation of a potential tariff hike before the renewal vote, and then drops off sharply once the uncertainty is resolved (even if the tariff increase does not happen)[4][5].
+
+### 2. The Economic Mechanism: Frontloading & Inventories
+* **Stockpiling / $(s, S)$ Inventory Model:** The paper rationalizes this via an inventory-theoretic framework where storable goods allow importers to hedge against the risk of a future tariff spike[5]. 
+* When a policy vote is looming, firms accelerate imports to build up inventories, avoiding higher expected future tariffs. This leads to substantial within-year cyclicality or "frontloading."
+
+### 3. Empirical Strategy and Event-Study Design
+To isolate this mechanism from broader macroeconomic shocks, seasonal trends, and concurrent changes, the authors employ a rigorous empirical framework:
+* **Within-Year Variation:** They exploit the precise timing of the annual U.S. legislative cycle regarding China's MFN renewal (typically culminating in votes during the summer/fall)[2]. 
+* **Triple-Difference ($\mathrm{DDD}$) Specification:** 
+  * The strategy nets out U.S. and China-specific seasonality that is unrelated to tariff risk[6].
+  * It incorporates **reference groups**—using a control group of countries (such as the 15 original European Union member countries, whose trade status with the U.S. was stable and unconditional over the period) and leveraging the post-WTO era as a control window when within-year renewal uncertainty no longer existed[6].
+* **Event-Study / Window Analysis:** By tracing out monthly trade flows relative to the timing of the policy vote, the event-study graphs illustrate a distinct build-up (frontloading) of imports in the months leading up to the vote, followed by a sharp drop-off (trough) upon resolution[5][2].
+
+### 4. Key Takeaways
+* **Expectations vs. Uncertainty:** The empirical and structural results show that anticipatory trade dynamics are driven primarily by the *expected level* of future tariffs rather than uncertainty variance itself[5]. 
+* **Quantifying Perceived Risk:** By mapping the intensity of pre-vote frontloading to the theoretical inventory model, the authors recover the historical perceived subjective probability of non-renewal (showing it was relatively low, averaging roughly 3% to 4.5%)[4][3].
+* **Policy Relevance:** The findings help explain real-world phenomena—such as how trade volumes can hold up or surge ahead of prospective policy changes (e.g., Brexit deadlines or the U.S.–China tariff escalations), only to plummet afterward even if the worst-case tariff hikes fail to materialize[5].
+
+Sources:
+[1] [repec.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE5Jf7Nj5C7z_FosYioNyMePpt5o2JeRbdlZ-Ta_OU4fvAUGi2qHjfqZ_RTUCvNLF2HLC1MWGOkO4QXke40zwS7-eGIHIEApD8ow3N0XBtTScddgwLZIohKc7usKfmAN1q3gD2VYI9Pr_yrfdeUWsQe1_p_fzy1Hve0w6HH)
+[2] [voxchina.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6Fp1VWijWYoQhLFhS9iyaM6cmy84sb_jmPBZIaBL8hbftfCZjV2lf-xG7uDXiHQttbMffBaJ1UJqki6-bo5bEcOE3i9SnjQ66RbJjK7D1pn5CyW9a7zfoKMo=)
+[3] [worldbank.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHWo1IUma_huqz8OGrsLNH3tFa7DvG6wU-LOby5sPD_Ht3KJ_tE1YyWLi_0UYKOctFW92SbsJwveL3h_MPZs3z_mjAv847Fc-4WQZ5hDe-Oo-Oj3yy3C2syW83tpY2PWzBecdUS35j4DVMNJ0S_XA0iEoJHopu-AST_9qrkr82PO7McW1lx4zFjxcaZqcxU_xCGpg==)
+[4] [aeaweb.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGFij5NxwM59K3rK5yQTVZQfrRJ6gpxuoe2v9RZPL_c4DWbwPYUSSqpcJgZdaDzcMwcGs-ZtRVr76SrjP-6o1pF17FuYK8_2GN5PWyLWmr_41nBOnMNvOYzrdCfGMtgzL62P_t95JTY2I7IWrDcKcNqiXFk)
+[5] [repec.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE5Jf7Nj5C7z_FosYioNyMePpt5o2JeRbdlZ-Ta_OU4fvAUGi2qHjfqZ_RTUCvNLF2HLC1MWGOkO4QXke40zwS7-eGIHIEApD8ow3N0XBtTScddgwLZIohKc7usKfmAN1q3gD2VYI9Pr_yrfdeUWsQe1_p_fzy1Hve0w6HH)
+[6] [worldbank.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHWo1IUma_huqz8OGrsLNH3tFa7DvG6wU-LOby5sPD_Ht3KJ_tE1YyWLi_0UYKOctFW92SbsJwveL3h_MPZs3z_mjAv847Fc-4WQZ5hDe-Oo-Oj3yy3C2syW83tpY2PWzBecdUS35j4DVMNJ0S_XA0iEoJHopu-AST_9qrkr82PO7McW1lx4zFjxcaZqcxU_xCGpg==)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

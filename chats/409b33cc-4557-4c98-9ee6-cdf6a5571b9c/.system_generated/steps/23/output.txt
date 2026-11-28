@@ -1,0 +1,26 @@
+Created At: 2026-11-27T18:11:47+08:00
+Completed At: 2026-11-27T18:11:55+08:00
+The search for ""api.census.gov/data/timeseries/intltrade/imports/hs" CAL_DUT_MO CON_VAL_MO" returned the following summary:
+This combination refers to specific data fields (variables) available in the U.S. Census Bureau’s **International Trade Time Series API** under the monthly import endpoint broken down by Harmonized System (HS) codes[1][2][3]:
+
+* **Endpoint:** `https://api.census.gov/data/timeseries/intltrade/imports/hs`[1]
+* **`CAL_DUT_MO`**: **Imports for Consumption, Calculated Duty (Monthly)** — Represents the Census Bureau's estimate of the duties collected or calculated for goods entered into U.S. consumption channels for that specific month[4][5].
+* **`CON_VAL_MO`**: **Imports for Consumption, Total Value (Monthly)** — Represents the total customs value (in dollars) of merchandise imported for consumption for that specific month (goods immediately entered into U.S. commerce, which serves as the baseline value for evaluating tariffs and duties)[5][3].
+
+### Example API Query Structure
+To pull these variables for a specific month (e.g., January 2024) at an HS code level, your query would look like this (remember to append your personal Census API key)[6][7]:
+
+```text
+https://api.census.gov/data/timeseries/intltrade/imports/hs?get=I_COMMODITY,I_COMMODITY_DESC,CON_VAL_MO,CAL_DUT_MO&time=2024-01&key=YOUR_API_KEY
+```
+
+Sources:
+[1] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJujszjhje_7sOzBTWCSw3NQ2w4p2lI9Eev35hES2GHlPf_lVEmWbkugDy6VC4QvydnsqKglLj6EwPKMAZquUPQCERCgPlM16BWZVzdqZCkILa9x1ER9lv4hSG-NPgin_eutIBF7iISupnfaiwMMSHTwR1kvo=)
+[2] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnEkSPBuUL5Jvp3EFXTituRXSSyvFo3TVohlN4aJiPJEFdZYz6ngBSHQDQs-3qDsWuignV_AsqX-9QneqBlkp13yM4PAUra7srDIBB1oG8fM2MoZOwTnRk4w9k7yYt9A6LFKWmlSYMcu1QM2Yzyf5eE9SaA0xHaNAv62ILfqF5WQ==)
+[3] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEnEkSPBuUL5Jvp3EFXTituRXSSyvFo3TVohlN4aJiPJEFdZYz6ngBSHQDQs-3qDsWuignV_AsqX-9QneqBlkp13yM4PAUra7srDIBB1oG8fM2MoZOwTnRk4w9k7yYt9A6LFKWmlSYMcu1QM2Yzyf5eE9SaA0xHaNAv62ILfqF5WQ==)
+[4] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFyKJW90Us4p4ZDEkzjv1JoLgbxiQBHKbMF4f_gf4FlQU429El4e3oApxk0eoN3fTFTApL2dsa8QWkQv-KV3vJ-0elPGXOlsHgVTEm9Sp7EPfnF1483xwg2ddXwCS_W2maYzVL6gjvJxZprmRutnZDraQM2STtnngghQVgF-kwyka1gDA==)
+[5] [airliftusa.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH9cu8Wl98X_dW-Yir_jQgeluGZUlBS3JPWA-tckbpSwTlLomZGUc6Yq1xSP5YeBUay02H8hupP_0oC1bCHjL0g8GIpdAWAcMmwD19-mNfVnOhFiKxK7Ql7VV3Q38_1wjsOzsqKdJk6Zs0vTop8CxsjCc2etw==)
+[6] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGbbi47ObwOr69KklybGYAkZU9_Au7mD6zeGFVJruYNs2HSCeWGIXxipyre24F1BAsHC-nALJ9PLb4nL5Ru7Ts_ob1rqah1kOnTiRsQjPFanmGfGKDKGdn2wdb2vUMcaCDO_OrrXFZd6mGbeMjn3xB5-E5cJIf8q7SKvw1VofQ=)
+[7] [census.gov](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFCGfxW5H0SYMHskguPCxaawZSlkuuQVKx4Z4vFRjBuLMtGcYN1NizOCuZ64OR2nF8sDJf59F9E_Ru33q9brUwjc31mCfM4sIWOYEyV4wdKoKR_2lCr9n4cLs3InaLKmz-9iT8hcpVG9u4NCbmEDWt_m8YGK1gw1Ut-00vQ7HGMXxcLVZ4ivajOPajdFg1AmthzK85RdQ==)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

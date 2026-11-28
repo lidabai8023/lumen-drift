@@ -1,0 +1,11 @@
+Created At: 2026-11-27T20:59:16+08:00
+Completed At: 2026-11-27T20:59:22+08:00
+Command exited with code 0.
+
+Command output:
+
+Name                 Length LastWriteTime      
+----                 ------ -------------      
+stata_fig1_facts.png 194150 2026/11/27 20:59:22
+
+

@@ -1,0 +1,42 @@
+Created At: 2026-11-27T21:41:32+08:00
+Completed At: 2026-11-27T21:41:51+08:00
+The search for ""Benguria" "Anxiety or pain" JIE 2022 empirical specification TPU tariff exposure" returned the following summary:
+This query references the empirical paper:
+
+> **Benguria, F., Choi, J., Swenson, D. L., & Xu, M. (2022).** "Anxiety or pain? The impact of tariffs and uncertainty on Chinese firms in the trade war." *Journal of International Economics*, 137, 103608[1].
+
+### Overview of the Empirical Specification & Framework
+
+In this paper, the authors investigate how the U.S.–China trade war affected Chinese firms through two channels: direct tariff costs ("pain") and Trade Policy Uncertainty ("anxiety"). To identify these effects, they employ a **difference-in-differences (DiD) empirical strategy** that leverages cross-firm variation in trade war tariff exposure[2][3].
+
+#### 1. Firm-Level Tariff Exposure Measures
+The core identification relies on mapping product-level trade war tariffs (both U.S. import tariffs on Chinese goods and Chinese retaliatory tariffs on foreign inputs) to individual firms using pre-trade customs structures[2][4]:
+* **U.S. Tariff Exposure ($\text{Exposure}_{f}^{US}$):** Captures changes in export tariffs faced by Chinese firm $f$ in its specific product lines, which dampens export demand[4].
+* **Chinese Retaliatory Tariff Exposure ($\text{Exposure}_{f}^{China}$):** Captures changes in import tariffs on foreign inputs faced by firm $f$, raising input costs[4].
+
+#### 2. First-Stage Specification: Tariffs and Trade Policy Uncertainty (TPU)
+To test whether trade war tariffs generated firm-level uncertainty, the authors construct a time-varying firm-specific TPU measure using **textual analysis of listed firms' annual reports** (counting uncertainty-related terms near trade-policy terminology)[1][4]. The baseline first-stage specification looks structurally like:
+
+$$\text{TPU}_{f,t} = \beta_1 (\text{Exposure}_{f}^{US} \times \text{Post}_t) + \beta_2 (\text{Exposure}_{f}^{China} \times \text{Post}_t) + \mathbf{X}_{f,t}'\gamma + \alpha_f + \alpha_{j,t} + \varepsilon_{f,t}$$
+
+* $\text{TPU}_{f,t}$: Trade policy uncertainty for firm $f$ in year $t$[4].
+* $\text{Post}_t$: Indicator for the trade war period (post-2018).
+* $\alpha_f$ and $\alpha_{j,t}$: Firm fixed effects and industry-by-time (or region-by-time) fixed effects to control for unobserved confounding shocks[4].
+* $\mathbf{X}_{f,t}$: Time-varying firm controls (e.g., size, capital intensity, leverage).
+
+**Key First-Stage Findings:** Both U.S. tariffs and Chinese retaliatory import tariffs significantly increased firm-level TPU[2]. Import tariffs on inputs had a particularly robust effect on raising internal corporate anxiety about trade policy[4]. Furthermore, the effect exhibits rich **heterogeneity**: smaller firms and less capital-intensive firms experienced sharper spikes in TPU, whereas firms with diversified export partner countries were better insulated[2].
+
+#### 3. Second-Stage Specification: TPU and Firm Performance
+In the subsequent part of the empirical analysis, the authors examine whether the rise in firm-level TPU impaired real economic outcomes (such as investment, R&D expenditures, and profitability)[1][2]:
+
+$$\text{Outcome}_{f,t+1} = \delta \widehat{\text{TPU}}_{f,t} + \mathbf{X}_{f,t}'\theta + \alpha_f + \alpha_{j,t} + \epsilon_{f,t}$$
+
+Using predicted/instrumented changes in TPU derived from tariff exposure, they find that a one standard deviation increase in trade policy uncertainty led to economically substantial contractions in firm performance—significantly depressing corporate investment, R&D, and profit margins[1][2].
+
+Sources:
+[1] [repec.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFXr4IZHtBFNTQvJAccol3mI8AsBfRrskNuW731sLpR5lyKgpNZMpfPvpCh35zpZ5x46Sf-HrUi8uvWuQo-jHTZLB_tEAV_jeYUlGZYUT4fAUmAt-keZupu_4kXOtDw79PH22ia67YdIW8KiuRJCvREtmeqf4rQ8fI9nqzH)
+[2] [aeaweb.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXAbP0JOX6IvKfX6IUFUIfrp_08rMYHslEAudvzy9Bd1KQ5l7XeHtDQNJUrxXUNgUgOiIlKcZ_t_5hZTqoGerIpqRLLX47G9BCTykWSrLUX26bQfExjX-C1GaZNj9hY6N2gb-5uIGplLQVVXZ3q5dCg4KYjOOYmQ==)
+[3] [aeaweb.org](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHkZBPIPE2Zj9aZnbGEzssinwM8pwgSSfhE6oJck9ipPtECbJ5FfTLMKSRmq0Eyz-0hPYEsUrAGPzjzKWXgoLzQMp-OGB_a5GvQ6nUcczHRJI0DUZbhccDncmYVW0oPngbcFsdCpORbqkl0GNpEuvHsykSK9k48XqklDZr4)
+[4] [weebly.com](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHd0ZiVbUYy6058Vx0AKzf29bvq8DrOeELOJ2pXdQmwM7khlG03QEknbaNN9--TaODD4o78YNz-WJPVceUj86XsJwtDP8G5Jw7trTO6sLDg8PGyIFuIC8_-vUBGiMmThfONKnjFCJ2O2kfp4EGig-n6YAMVBhzc9_F3pEI4hRVK1tDxxDEx099lajXD)
+
+Note: Source URLs are HTTP redirects; check where they resolve if you need the direct link.

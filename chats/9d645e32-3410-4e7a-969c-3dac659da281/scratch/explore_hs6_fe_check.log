@@ -1,0 +1,530 @@
+
+  ___  ____  ____  ____  ____ ®
+ /__    /   ____/   /   ____/      StataNow 19.5
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2025 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-782-8272        https://www.stata.com
+                                   979-696-4600        service@stata.com
+
+Stata license: Single-user 16-core  perpetual
+Serial number: 3851871377
+  Licensed to: myy
+               myy
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 5,000 but can be increased;
+          see help set_maxvar.
+
+. do C:\Users\Mayn\.gemini\antigravity\brain\9d645e32-3410-4e7a-969c-3dac659da2
+> 81\scratch\explore_hs6_fe_check.do 
+
+. * Compare absorb(id ym_dt) vs absorb(id#month_num ym_dt) for HS6 quarterly ev
+> ent study & baseline
+. clear all
+
+. set more off
+
+. set varabbrev off
+
+. 
+. local proc "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics
+> -research\data\processed"
+
+. import delimited using "`proc'\panel_hs85_hs6_monthly.csv", varnames(1) bindq
+> uotes(strict) stringcols(1 2 13 16) clear encoding(utf8)
+(38 vars, 11,520 obs)
+
+. 
+. gen ym_dt = monthly(ym, "YM")
+
+. format ym_dt %tm
+
+. encode hs6, gen(id)
+
+. xtset id ym_dt
+
+Panel variable: id (strongly balanced)
+ Time variable: ym_dt, 2023m1 to 2026m9
+         Delta: 1 month
+
+. 
+. bysort id: egen mean_val_m = mean(customs_value / 1e6)
+
+. gen byte is_solar = inlist(hs6, "854142", "854143")
+
+. gen byte active_1m = (mean_val_m >= 1.0 & !is_solar & !missing(us_exposure_20
+> 23))
+
+. gen byte excl_ssd  = (active_1m & hs6 != "852351")
+
+. gen byte excl_mega = (active_1m & !inlist(hs6, "852351", "851762", "851713"))
+
+. 
+. gen byte post_threat = (ym_dt >= ym(2024, 11) & ym_dt <= ym(2025, 3))
+
+. gen byte post_ieepa  = (ym_dt >= ym(2025, 4)  & ym_dt <= ym(2025, 12))
+
+. gen byte post_2026   = (ym_dt >= ym(2026, 1))
+
+. gen double did_thr = us_exposure_2023 * post_threat
+
+. gen double did_iee = us_exposure_2023 * post_ieepa
+
+. gen double did_26  = us_exposure_2023 * post_2026
+
+. 
+. di as text "=== BASELINE absorb(id ym_dt) ==="
+=== BASELINE absorb(id ym_dt) ===
+
+. ppmlhdfe customs_value did_thr did_iee did_26 tariff_eff if active_1m, absorb
+> (id ym_dt) vce(cluster id) nolog
+Converged in 8 iterations and 20 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,410
+Absorbing 2 HDFE groups                           Residual df     =         97
+Statistics robust to heteroskedasticity           Wald chi2(4)    =      24.34
+Deviance             =  3.48326e+10               Prob > chi2     =     0.0001
+Log pseudolikelihood = -1.74163e+10               Pseudo R2       =     0.9605
+
+Number of clusters (id)     =         98
+                                    (Std. err. adjusted for 98 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+customs_va~e | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .0234376   .2577387     0.09   0.928    -.4817209    .5285961
+     did_iee |   .7714936   .3410474     2.26   0.024     .1030531    1.439934
+      did_26 |   .2336402   .8005086     0.29   0.770    -1.335328    1.802608
+  tariff_eff |   -2.26994   1.182479    -1.92   0.055    -4.587556    .0476759
+       _cons |    19.6383   .1638167   119.88   0.000     19.31722    19.95937
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+          id |        98          98           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. ppmlhdfe customs_value did_thr did_iee did_26 tariff_eff ln_us_imp_china if a
+> ctive_1m, absorb(id ym_dt) vce(cluster id) nolog
+Converged in 8 iterations and 21 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,410
+Absorbing 2 HDFE groups                           Residual df     =         97
+Statistics robust to heteroskedasticity           Wald chi2(5)    =      52.09
+Deviance             =  3.33641e+10               Prob > chi2     =     0.0000
+Log pseudolikelihood = -1.66821e+10               Pseudo R2       =     0.9622
+
+Number of clusters (id)     =         98
+                                    (Std. err. adjusted for 98 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+customs_va~e | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .0254424   .2466165     0.10   0.918    -.4579171    .5088019
+     did_iee |   .7019804   .3111633     2.26   0.024     .0921115    1.311849
+      did_26 |   .3304333   .6922733     0.48   0.633    -1.026397    1.687264
+  tariff_eff |   -2.00618   .9878807    -2.03   0.042     -3.94239    -.069969
+ln_us_imp_~a |   .1958271   .1076575     1.82   0.069    -.0151777    .4068319
+       _cons |    15.9052   1.938035     8.21   0.000     12.10673    19.70368
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+          id |        98          98           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. ppmlhdfe customs_value did_thr did_iee did_26 tariff_eff ln_us_imp_china ln_u
+> s_imp_row if active_1m, absorb(id ym_dt) vce(cluster id) nolog
+Converged in 9 iterations and 21 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,410
+Absorbing 2 HDFE groups                           Residual df     =         97
+Statistics robust to heteroskedasticity           Wald chi2(6)    =      78.22
+Deviance             =  2.82383e+10               Prob > chi2     =     0.0000
+Log pseudolikelihood = -1.41192e+10               Pseudo R2       =     0.9680
+
+Number of clusters (id)     =         98
+                                    (Std. err. adjusted for 98 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+customs_va~e | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .0798954   .1975143     0.40   0.686    -.3072255    .4670163
+     did_iee |   .4809582   .3252141     1.48   0.139    -.1564497    1.118366
+      did_26 |  -.1732258   .6158117    -0.28   0.778    -1.380195    1.033743
+  tariff_eff |   -.397578   .8174017    -0.49   0.627    -1.999656      1.2045
+ln_us_imp_~a |  -.0210897    .135709    -0.16   0.877    -.2870745    .2448951
+ln_us_imp_~w |   .6340477   .2486834     2.55   0.011     .1466372    1.121458
+       _cons |   6.708543   4.605681     1.46   0.145    -2.318426    15.73551
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+          id |        98          98           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. ppmlhdfe customs_value did_thr did_iee did_26 tariff_eff ln_us_imp_china ln_u
+> s_imp_row if excl_ssd, absorb(id ym_dt) vce(cluster id) nolog
+Converged in 8 iterations and 21 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,365
+Absorbing 2 HDFE groups                           Residual df     =         96
+Statistics robust to heteroskedasticity           Wald chi2(6)    =      44.01
+Deviance             =  2.20600e+10               Prob > chi2     =     0.0000
+Log pseudolikelihood = -1.10300e+10               Pseudo R2       =     0.9735
+
+Number of clusters (id)     =         97
+                                    (Std. err. adjusted for 97 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+customs_va~e | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .1458187   .2281638     0.64   0.523    -.3013741    .5930115
+     did_iee |    .717602   .3251328     2.21   0.027     .0803533    1.354851
+      did_26 |   .7434055   .3606421     2.06   0.039     .0365599    1.450251
+  tariff_eff |  -.9275855   .7702383    -1.20   0.228    -2.437225    .5820539
+ln_us_imp_~a |   .0244952   .1106865     0.22   0.825    -.1924463    .2414367
+ln_us_imp_~w |   .2489693   .1224881     2.03   0.042      .008897    .4890417
+       _cons |   13.80723    2.10723     6.55   0.000     9.677134    17.93732
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+          id |        97          97           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. ppmlhdfe customs_value did_thr did_iee did_26 tariff_eff ln_us_imp_china ln_u
+> s_imp_row if excl_mega, absorb(id ym_dt) vce(cluster id) nolog
+Converged in 7 iterations and 17 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,275
+Absorbing 2 HDFE groups                           Residual df     =         94
+Statistics robust to heteroskedasticity           Wald chi2(6)    =      43.00
+Deviance             =  1.49602e+10               Prob > chi2     =     0.0000
+Log pseudolikelihood =  -7480141959               Pseudo R2       =     0.9220
+
+Number of clusters (id)     =         95
+                                    (Std. err. adjusted for 95 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+customs_va~e | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     did_thr |   .1238419   .2472587     0.50   0.616    -.3607762      .60846
+     did_iee |   .5279324   .2703084     1.95   0.051    -.0018623    1.057727
+      did_26 |   .1967085   .2366834     0.83   0.406    -.2671825    .6605995
+  tariff_eff |  -.9285005   1.812484    -0.51   0.608    -4.480905    2.623904
+ln_us_imp_~a |   .1888036   .0426111     4.43   0.000     .1052875    .2723198
+ln_us_imp_~w |  -.0141082   .1164994    -0.12   0.904    -.2424428    .2142264
+       _cons |   14.77728   1.775084     8.32   0.000     11.29817    18.25638
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+          id |        95          95           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+. di as text "=== QUARTERLY EVENT STUDY absorb(id ym_dt) ref 2024Q3 ==="
+=== QUARTERLY EVENT STUDY absorb(id ym_dt) ref 2024Q3 ===
+
+. gen int q_dt = qofd(dofm(ym_dt))
+
+. quietly summ q_dt
+
+. local q_min = r(min)
+
+. local q_max = r(max)
+
+. local q_ref = yq(2024, 3)
+
+. local qvars ""
+
+. forvalues q = `q_min'/`q_max' {
+  2.     if `q' != `q_ref' {
+  3.         local qlab = "q_" + subinstr("`: display %tq `q''", "q", "_", .)
+  4.         qui gen double qev_`qlab' = us_exposure_2023 * (q_dt == `q')
+  5.         local qvars "`qvars' qev_`qlab'"
+  6.     }
+  7. }
+
+. 
+. di as text "--- QES 1: G=98 No Controls, absorb(id ym_dt) ---"
+--- QES 1: G=98 No Controls, absorb(id ym_dt) ---
+
+. ppmlhdfe customs_value `qvars' tariff_eff if active_1m, absorb(id ym_dt) vce(
+> cluster id) nolog
+Converged in 8 iterations and 21 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,410
+Absorbing 2 HDFE groups                           Residual df     =         97
+Statistics robust to heteroskedasticity           Wald chi2(15)   =     181.48
+Deviance             =  3.45087e+10               Prob > chi2     =     0.0000
+Log pseudolikelihood = -1.72544e+10               Pseudo R2       =     0.9609
+
+Number of clusters (id)     =         98
+                                    (Std. err. adjusted for 98 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+customs_va~e | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+qev_q_2023_1 |   .1302396   .3418371     0.38   0.703    -.5397489     .800228
+qev_q_2023_2 |   -.283016   .3522035    -0.80   0.422    -.9733222    .4072902
+qev_q_2023_3 |  -.1434022   .3265178    -0.44   0.661    -.7833654     .496561
+qev_q_2023_4 |   .5045872   .3599422     1.40   0.161    -.2008866    1.210061
+qev_q_2024_1 |  -.3045963   .2617575    -1.16   0.245    -.8176316    .2084389
+qev_q_2024_2 |  -.0957706   .1614311    -0.59   0.553    -.4121697    .2206285
+qev_q_2024_4 |   .0371222   .1732731     0.21   0.830     -.302487    .3767313
+qev_q_2025_1 |  -.0764916   .3484222    -0.22   0.826    -.7593865    .6064034
+qev_q_2025_2 |   .6516289   .2028029     3.21   0.001     .2541425    1.049115
+qev_q_2025_3 |   .5255847   .2399954     2.19   0.029     .0552023    .9959671
+qev_q_2025_4 |   1.030004   .6069393     1.70   0.090    -.1595756    2.219583
+qev_q_2026_1 |   .4241465   .5243459     0.81   0.419    -.6035526    1.451846
+qev_q_2026_2 |   .1473243   .7725776     0.19   0.849      -1.3669    1.661549
+qev_q_2026_3 |   .1191155   .8163109     0.15   0.884    -1.480824    1.719055
+  tariff_eff |  -2.264725   1.166631    -1.94   0.052    -4.551281    .0218301
+       _cons |   19.64599   .1319913   148.84   0.000     19.38729    19.90468
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+          id |        98          98           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. test qev_q_2023_1 qev_q_2023_2 qev_q_2023_3 qev_q_2023_4 qev_q_2024_1 qev_q_2
+> 024_2
+
+ ( 1)  qev_q_2023_1 = 0
+ ( 2)  qev_q_2023_2 = 0
+ ( 3)  qev_q_2023_3 = 0
+ ( 4)  qev_q_2023_4 = 0
+ ( 5)  qev_q_2024_1 = 0
+ ( 6)  qev_q_2024_2 = 0
+
+           chi2(  6) =   20.85
+         Prob > chi2 =    0.0020
+
+. 
+. di as text "--- QES 2: G=98 + China+RoW, absorb(id ym_dt) ---"
+--- QES 2: G=98 + China+RoW, absorb(id ym_dt) ---
+
+. ppmlhdfe customs_value `qvars' tariff_eff ln_us_imp_china ln_us_imp_row if ac
+> tive_1m, absorb(id ym_dt) vce(cluster id) nolog
+Converged in 9 iterations and 21 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,410
+Absorbing 2 HDFE groups                           Residual df     =         97
+Statistics robust to heteroskedasticity           Wald chi2(17)   =     309.80
+Deviance             =  2.77662e+10               Prob > chi2     =     0.0000
+Log pseudolikelihood = -1.38831e+10               Pseudo R2       =     0.9685
+
+Number of clusters (id)     =         98
+                                    (Std. err. adjusted for 98 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+customs_va~e | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+qev_q_2023_1 |  -.0822691   .3321123    -0.25   0.804    -.7331972     .568659
+qev_q_2023_2 |  -.4796987   .3413391    -1.41   0.160    -1.148711    .1893138
+qev_q_2023_3 |  -.3053119   .3011727    -1.01   0.311    -.8955996    .2849758
+qev_q_2023_4 |    .419293   .4505132     0.93   0.352    -.4636967    1.302283
+qev_q_2024_1 |  -.4735279   .2430807    -1.95   0.051    -.9499573    .0029015
+qev_q_2024_2 |  -.2071563   .1365059    -1.52   0.129     -.474703    .0603904
+qev_q_2024_4 |   .0763522   .1661032     0.46   0.646     -.249204    .4019085
+qev_q_2025_1 |   -.168522   .2770641    -0.61   0.543    -.7115577    .3745137
+qev_q_2025_2 |   .1637915     .19357     0.85   0.397    -.2155988    .5431818
+qev_q_2025_3 |   .0900577    .262849     0.34   0.732    -.4251169    .6052322
+qev_q_2025_4 |   .7166271   .6358191     1.13   0.260    -.5295554     1.96281
+qev_q_2026_1 |  -.0600284   .4611948    -0.13   0.896    -.9639536    .8438969
+qev_q_2026_2 |  -.4187477   .6422748    -0.65   0.514    -1.677583    .8400877
+qev_q_2026_3 |  -.3835942   .6426785    -0.60   0.551    -1.643221    .8760325
+  tariff_eff |   -.356762   .7944849    -0.45   0.653    -1.913924      1.2004
+ln_us_imp_~a |  -.0176882    .132542    -0.13   0.894    -.2774656    .2420893
+ln_us_imp_~w |    .640007   .2457673     2.60   0.009      .158312    1.121702
+       _cons |   6.570978   4.432496     1.48   0.138    -2.116554    15.25851
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+          id |        98          98           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. test qev_q_2023_1 qev_q_2023_2 qev_q_2023_3 qev_q_2023_4 qev_q_2024_1 qev_q_2
+> 024_2
+
+ ( 1)  qev_q_2023_1 = 0
+ ( 2)  qev_q_2023_2 = 0
+ ( 3)  qev_q_2023_3 = 0
+ ( 4)  qev_q_2023_4 = 0
+ ( 5)  qev_q_2024_1 = 0
+ ( 6)  qev_q_2024_2 = 0
+
+           chi2(  6) =   17.90
+         Prob > chi2 =    0.0065
+
+. 
+. di as text "--- QES 3: G=97 Excl 852351 No Controls, absorb(id ym_dt) ---"
+--- QES 3: G=97 Excl 852351 No Controls, absorb(id ym_dt) ---
+
+. ppmlhdfe customs_value `qvars' tariff_eff if excl_ssd, absorb(id ym_dt) vce(c
+> luster id) nolog
+Converged in 8 iterations and 20 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,365
+Absorbing 2 HDFE groups                           Residual df     =         96
+Statistics robust to heteroskedasticity           Wald chi2(15)   =     148.34
+Deviance             =  2.25935e+10               Prob > chi2     =     0.0000
+Log pseudolikelihood = -1.12968e+10               Pseudo R2       =     0.9729
+
+Number of clusters (id)     =         97
+                                    (Std. err. adjusted for 97 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+customs_va~e | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+qev_q_2023_1 |  -.0835773   .2828022    -0.30   0.768    -.6378593    .4707048
+qev_q_2023_2 |  -.5040178   .2836657    -1.78   0.076    -1.059992    .0519567
+qev_q_2023_3 |  -.3674226   .2423311    -1.52   0.129    -.8423829    .1075376
+qev_q_2023_4 |   .3264586   .3305872     0.99   0.323    -.3214803    .9743976
+qev_q_2024_1 |  -.4678606   .2353703    -1.99   0.047    -.9291779   -.0065432
+qev_q_2024_2 |  -.2043021   .1353153    -1.51   0.131    -.4695153     .060911
+qev_q_2024_4 |   .1221365   .1746874     0.70   0.484    -.2202444    .4645175
+qev_q_2025_1 |  -.1665547   .3590454    -0.46   0.643    -.8702707    .5371614
+qev_q_2025_2 |   .5901399   .2150526     2.74   0.006     .1686446    1.011635
+qev_q_2025_3 |   .4460936   .2524871     1.77   0.077     -.048772    .9409592
+qev_q_2025_4 |   1.039064   .6825296     1.52   0.128    -.2986694    2.376797
+qev_q_2026_1 |   .7133585   .5147877     1.39   0.166    -.2956067    1.722324
+qev_q_2026_2 |    .848809   .5505143     1.54   0.123    -.2301792    1.927797
+qev_q_2026_3 |   .9742594    .494859     1.97   0.049     .0043535    1.944165
+  tariff_eff |  -1.568182   .9997018    -1.57   0.117    -3.527561    .3911976
+       _cons |   19.54541   .1241792   157.40   0.000     19.30203     19.7888
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+          id |        97          97           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. test qev_q_2023_1 qev_q_2023_2 qev_q_2023_3 qev_q_2023_4 qev_q_2024_1 qev_q_2
+> 024_2
+
+ ( 1)  qev_q_2023_1 = 0
+ ( 2)  qev_q_2023_2 = 0
+ ( 3)  qev_q_2023_3 = 0
+ ( 4)  qev_q_2023_4 = 0
+ ( 5)  qev_q_2024_1 = 0
+ ( 6)  qev_q_2024_2 = 0
+
+           chi2(  6) =   24.98
+         Prob > chi2 =    0.0003
+
+. 
+. di as text "--- QES 4: G=97 Excl 852351 + China+RoW, absorb(id ym_dt) ---"
+--- QES 4: G=97 Excl 852351 + China+RoW, absorb(id ym_dt) ---
+
+. ppmlhdfe customs_value `qvars' tariff_eff ln_us_imp_china ln_us_imp_row if ex
+> cl_ssd, absorb(id ym_dt) vce(cluster id) nolog
+Converged in 8 iterations and 21 HDFE sub-iterations (tol = 1.0e-08)
+
+HDFE PPML regression                              No. of obs      =      4,365
+Absorbing 2 HDFE groups                           Residual df     =         96
+Statistics robust to heteroskedasticity           Wald chi2(17)   =     189.15
+Deviance             =  2.16348e+10               Prob > chi2     =     0.0000
+Log pseudolikelihood = -1.08174e+10               Pseudo R2       =     0.9740
+
+Number of clusters (id)     =         97
+                                    (Std. err. adjusted for 97 clusters in id)
+------------------------------------------------------------------------------
+             |               Robust
+customs_va~e | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+qev_q_2023_1 |  -.1420285   .2935905    -0.48   0.629    -.7174554    .4333983
+qev_q_2023_2 |  -.5485715   .3029356    -1.81   0.070    -1.142314    .0451713
+qev_q_2023_3 |  -.3877046   .2556655    -1.52   0.129    -.8887999    .1133906
+qev_q_2023_4 |   .3404728   .3839243     0.89   0.375    -.4120051    1.092951
+qev_q_2024_1 |  -.5112728   .2491068    -2.05   0.040    -.9995132   -.0230324
+qev_q_2024_2 |  -.2378675   .1373396    -1.73   0.083    -.5070481    .0313131
+qev_q_2024_4 |   .1343575   .1628239     0.83   0.409    -.1847714    .4534864
+qev_q_2025_1 |  -.1976061   .3174646    -0.62   0.534    -.8198252     .424613
+qev_q_2025_2 |   .3503081    .191762     1.83   0.068    -.0255385    .7261548
+qev_q_2025_3 |    .265714   .2563989     1.04   0.300    -.2368186    .7682467
+qev_q_2025_4 |   .9285097   .6655764     1.40   0.163    -.3759961    2.233015
+qev_q_2026_1 |   .4838245   .4038183     1.20   0.231    -.3076449    1.275294
+qev_q_2026_2 |   .5389734    .400227     1.35   0.178     -.245457    1.323404
+qev_q_2026_3 |   .6471463    .413973     1.56   0.118    -.1642258    1.458518
+  tariff_eff |  -.8831682   .7549327    -1.17   0.242    -2.362809    .5964727
+ln_us_imp_~a |   .0327689   .1041597     0.31   0.753    -.1713803    .2369181
+ln_us_imp_~w |   .2518949   .1229747     2.05   0.041      .010869    .4929209
+       _cons |   13.66187   2.005201     6.81   0.000     9.731744    17.59199
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+          id |        97          97           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. test qev_q_2023_1 qev_q_2023_2 qev_q_2023_3 qev_q_2023_4 qev_q_2024_1 qev_q_2
+> 024_2
+
+ ( 1)  qev_q_2023_1 = 0
+ ( 2)  qev_q_2023_2 = 0
+ ( 3)  qev_q_2023_3 = 0
+ ( 4)  qev_q_2023_4 = 0
+ ( 5)  qev_q_2024_1 = 0
+ ( 6)  qev_q_2024_2 = 0
+
+           chi2(  6) =   22.40
+         Prob > chi2 =    0.0010
+
+. 
+. di as text "--- QES 5: G=97 Excl 852351 + China+RoW, absorb(id#month_num ym_d
+> t) with ref=(2024Q1,2024Q2,2024Q3,2024Q4) season-specific? Wait: just check 2
+> 024Q1..4 vs id ym_dt first! ---"
+--- QES 5: G=97 Excl 852351 + China+RoW, absorb(id#month_num ym_dt) with ref=(2
+> 024Q1,2024Q2,2024Q3,2024Q4) season-specific? Wait: just check 2024Q1..4 vs id
+>  ym_dt first! ---
+
+. 
+end of do-file

@@ -1,0 +1,24 @@
+Created At: 2026-11-27T20:10:45+08:00
+Completed At: 2026-11-27T20:10:47+08:00
+Command exited with code 0.
+
+Command output:
+
+Name                           Length LastWriteTime      
+----                           ------ -------------      
+baseline_twfe.csv                1985 2026/11/27 18:34:11
+stata_table0_desc.csv             635 2026/11/27 20:10:20
+stata_table0_desc.rtf            3499 2026/11/27 20:10:20
+stata_table1_baseline.csv        1308 2026/11/27 20:10:28
+stata_table1_baseline.rtf        7336 2026/11/27 20:10:28
+stata_table2_heterogeneity.csv   1211 2026/11/27 20:10:30
+stata_table2_heterogeneity.rtf   6797 2026/11/27 20:10:30
+stata_table3_robustness.csv      1913 2026/11/27 20:10:31
+stata_table3_robustness.rtf     12274 2026/11/27 20:10:31
+stata_table4_placebo.csv          620 2026/11/27 20:10:31
+stata_table4_placebo.rtf         3929 2026/11/27 20:10:31
+dynamic_beta_top20.png          53357 2026/11/27 18:34:11
+stata_fig1_facts.png           195697 2026/11/27 20:10:27
+stata_fig2_dynamic_beta.png     96620 2026/11/27 20:10:30
+
+

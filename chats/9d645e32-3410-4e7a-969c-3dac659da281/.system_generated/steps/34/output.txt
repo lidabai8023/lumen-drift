@@ -1,0 +1,40 @@
+Created At: 2026-11-27T22:13:15+08:00
+Completed At: 2026-11-27T22:13:18+08:00
+Command exited with code 0.
+
+Command output:
+=== Comtrade 2023 vs Census 2023 (Top 25 by Census 2023) ===
+CenRk= 1 (ComRk= 1) 8517: Census23=$ 17568.7M | Comtrade23=$ 17918.0M | Ratio= 0.98x | Exp=0.344
+CenRk= 2 (ComRk= 2) 8541: Census23=$  4889.9M | Comtrade23=$  6500.8M | Ratio= 0.75x | Exp=0.750
+CenRk= 3 (ComRk= 7) 8518: Census23=$  3576.9M | Comtrade23=$   849.8M | Ratio= 4.21x | Exp=0.329
+CenRk= 4 (ComRk= 6) 8525: Census23=$  2024.1M | Comtrade23=$   980.7M | Ratio= 2.06x | Exp=0.144
+CenRk= 5 (ComRk= 3) 8528: Census23=$  1592.1M | Comtrade23=$  2235.4M | Ratio= 0.71x | Exp=0.372
+CenRk= 6 (ComRk= 4) 8544: Census23=$  1564.2M | Comtrade23=$  1392.2M | Ratio= 1.12x | Exp=0.203
+CenRk= 7 (ComRk= 5) 8504: Census23=$  1506.5M | Comtrade23=$  1302.4M | Ratio= 1.16x | Exp=0.376
+CenRk= 8 (ComRk= 8) 8542: Census23=$  1358.5M | Comtrade23=$   759.4M | Ratio= 1.79x | Exp=0.062
+CenRk= 9 (ComRk=10) 8508: Census23=$   698.4M | Comtrade23=$   686.7M | Ratio= 1.02x | Exp=0.633
+CenRk=10 (ComRk= 9) 8507: Census23=$   695.3M | Comtrade23=$   691.3M | Ratio= 1.01x | Exp=0.307
+CenRk=11 (ComRk=11) 8501: Census23=$   574.4M | Comtrade23=$   485.3M | Ratio= 1.18x | Exp=0.303
+CenRk=12 (ComRk=17) 8543: Census23=$   570.7M | Comtrade23=$   161.4M | Ratio= 3.54x | Exp=0.357
+CenRk=13 (ComRk=12) 8537: Census23=$   387.7M | Comtrade23=$   328.3M | Ratio= 1.18x | Exp=0.381
+CenRk=14 (ComRk=18) 8531: Census23=$   377.9M | Comtrade23=$   152.3M | Ratio= 2.48x | Exp=0.246
+CenRk=15 (ComRk=13) 8536: Census23=$   295.5M | Comtrade23=$   250.3M | Ratio= 1.18x | Exp=0.219
+CenRk=16 (ComRk=19) 8523: Census23=$   234.8M | Comtrade23=$   146.4M | Ratio= 1.60x | Exp=0.182
+CenRk=17 (ComRk=14) 8502: Census23=$   209.9M | Comtrade23=$   216.9M | Ratio= 0.97x | Exp=0.750
+CenRk=18 (ComRk=15) 8526: Census23=$   177.5M | Comtrade23=$   210.0M | Ratio= 0.85x | Exp=0.258
+CenRk=19 (ComRk=16) 8529: Census23=$   176.9M | Comtrade23=$   169.0M | Ratio= 1.05x | Exp=0.143
+CenRk=20 (ComRk=34) 8527: Census23=$   157.4M | Comtrade23=$     5.9M | Ratio=26.86x | Exp=0.517
+CenRk=21 (ComRk=20) 8512: Census23=$   144.9M | Comtrade23=$   102.6M | Ratio= 1.41x | Exp=0.265
+CenRk=22 (ComRk=35) 8519: Census23=$   118.7M | Comtrade23=$     5.6M | Ratio=21.36x | Exp=0.265
+CenRk=23 (ComRk=21) 8516: Census23=$   105.3M | Comtrade23=$   100.0M | Ratio= 1.05x | Exp=0.230
+CenRk=24 (ComRk=31) 8509: Census23=$    76.1M | Comtrade23=$     7.7M | Ratio= 9.86x | Exp=0.528
+CenRk=25 (ComRk=22) 8534: Census23=$    44.4M | Comtrade23=$    69.8M | Ratio= 0.64x | Exp=0.054
+
+=== Small-cluster t(G-1) p-values for PPML regressions ===
+d3 did_iee (z=1.151406/0.6694952=1.7198, G=19 -> df=18): p_t = 0.1026
+d4 did_iee (z=0.980741/0.5875981=1.6691, G=35 -> df=34): p_t = 0.1043
+d5 did_iee (z=1.38889/0.7287977=1.9057, G=18 -> df=17): p_t = 0.0737
+r3 did_iee (z=1.127493/0.6453707=1.7470, G=19 -> df=18): p_t = 0.0977
+h1 did_iee (z=1.034565/0.5202089=1.9887, G=19 -> df=18): p_t = 0.0622
+h2 did_iee (z=0.856219/0.3552805=2.4100, G=10 -> df=9):  p_t = 0.0393
+h4 did_iee (z=0.7042296/0.2732983=2.5768, G=16 -> df=15): p_t = 0.0210

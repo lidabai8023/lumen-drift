@@ -1,0 +1,80 @@
+. local true_b0 = _b[tpu_x_exp_lag0]
+
+. display "True b0 = `true_b0'"
+True b0 = .3082482579090031
+
+. 
+. * Save product-level exposure table for fast shuffling
+. preserve
+
+. bysort hs4_id: keep if _n == 1
+(836 observations deleted)
+
+. keep hs4_id us_exposure_2023
+
+. rename us_exposure_2023 exp_orig
+
+. gen int prod_idx = _n
+
+. tempfile prod_map
+
+. save `prod_map', replace
+(file C:\Users\Mayn\AppData\Local\Temp\ST_38e0_000003.tmp not found)
+file C:\Users\Mayn\AppData\Local\Temp\ST_38e0_000003.tmp saved as .dta format
+
+. restore
+
+. 
+. tempfile base_panel
+
+. save `base_panel', replace
+(file C:\Users\Mayn\AppData\Local\Temp\ST_38e0_000004.tmp not found)
+file C:\Users\Mayn\AppData\Local\Temp\ST_38e0_000004.tmp saved as .dta format
+
+. 
+. tempfile perm_res
+
+. postfile pf int iter double b0_perm using `perm_res', replace
+(file C:\Users\Mayn\AppData\Local\Temp\ST_38e0_000005.tmp not found)
+
+. 
+. quietly {
+
+. postclose pf
+
+. 
+. use `perm_res', clear
+
+. summarize b0_perm, detail
+
+                           b0_perm
+-------------------------------------------------------------
+      Percentiles      Smallest
+ 1%    -.3559636      -.4513175
+ 5%     -.272046      -.3890849
+10%    -.2357931        -.37297       Obs                 500
+25%    -.1450587      -.3666632       Sum of wgt.         500
+
+50%    -.0151599                      Mean          -.0092738
+                        Largest       Std. dev.      .1728688
+75%     .1426097       .3405278
+90%     .2099585       .3453186       Variance       .0298836
+95%     .2576162       .3593231       Skewness       -.028144
+99%     .3288902        .390493       Kurtosis       2.032522
+
+. count if b0_perm >= `true_b0'
+  8
+
+. local n_ge = r(N)
+
+. count if abs(b0_perm) >= abs(`true_b0')
+  22
+
+. local n_abs = r(N)
+
+. display "Perm >= true_b0: `n_ge'/500 (p=" `n_ge'/500 "), |Perm| >= |true_b0|:
+>  `n_abs'/500 (p=" `n_abs'/500 ")"
+Perm >= true_b0: 8/500 (p=.016), |Perm| >= |true_b0|: 22/500 (p=.044)
+
+. 
+end of do-file

@@ -1,0 +1,39 @@
+Created At: 2026-11-27T18:36:10+08:00
+Completed At: 2026-11-27T18:36:14+08:00
+Command exited with code 0.
+
+Command output:
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-
+> research\scripts\test_stata.log
+  log type:  text
+ opened on:  27 Nov 2026, 18:36:14
+
+. display "Stata Version: " c(stata_version)
+Stata Version: 19.5
+
+. foreach pkg in ftools reghdfe ppmlhdfe estout esttab coefplot winsor2 {
+  2.     capture which `pkg'
+  3.     if _rc == 0 {
+  4.         display "`pkg': INSTALLED"
+  5.     }
+  6.     else {
+  7.         display "`pkg': NOT_INSTALLED"
+  8.     }
+  9. }
+ftools: NOT_INSTALLED
+reghdfe: NOT_INSTALLED
+ppmlhdfe: NOT_INSTALLED
+estout: NOT_INSTALLED
+esttab: NOT_INSTALLED
+coefplot: NOT_INSTALLED
+winsor2: NOT_INSTALLED
+
+. log close
+      name:  <unnamed>
+       log:  C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-
+> research\scripts\test_stata.log
+  log type:  text
+ closed on:  27 Nov 2026, 18:36:14
+-------------------------------------------------------------------------------

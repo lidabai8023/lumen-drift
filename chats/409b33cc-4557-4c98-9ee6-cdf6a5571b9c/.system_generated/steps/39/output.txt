@@ -1,0 +1,30 @@
+Created At: 2026-11-27T18:12:52+08:00
+Completed At: 2026-11-27T18:13:00+08:00
+Command exited with code 1.
+
+Command output:
+Status 1: 200
+Traceback (most recent call last):
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\probe_census.py", line 27, in <module>
+    probe_census()
+  File "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-research\scripts\probe_census.py", line 9, in probe_census
+    data1 = json.loads(resp1.read().decode())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayn\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayn\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Mayn\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+pip 25.0.1 from C:\Users\Mayn\AppData\Local\Programs\Python\Python312\Lib\site-packages\pip (python 3.12)
+uv : The term 'uv' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spe
+lling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:253
++ ... s-research\scripts\probe_census.py" ; pip --version 2>&1 ; uv --versi ...
++                                                                ~~
+    + CategoryInfo          : ObjectNotFound: (uv:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 

@@ -1,0 +1,7 @@
+Command exited with code 0.
+
+Command output:
+06_stata_analysis.do EXIT=0 ERR=0 CLOSED=False
+07_stata_did_analysis.do EXIT=0 ERR=0 CLOSED=False
+08_stata_hs6_analysis.do EXIT=0 ERR=0 CLOSED=False
+09_stata_cross_sector_china.do EXIT=0 ERR=0 CLOSED=False

@@ -1,0 +1,15 @@
+Created At: 2026-11-27T17:31:04+08:00
+Completed At: 2026-11-27T17:31:05+08:00
+Command exited with code 1.
+
+Command output:
+Python 3.12.10
+python : Traceback (most recent call last):
+At line:1 char:140
++ ...  --version; python -c "import pandas, statsmodels, linearmodels, matp ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pandas'

@@ -1,0 +1,28 @@
+Created At: 2026-11-27T18:11:47+08:00
+Completed At: 2026-11-27T18:11:57+08:00
+Command exited with code 1.
+
+Command output:
+At line:1 char:348
++ ... \n'.join(re.findall(r'href=[\"\']([^\"\']*\.(?:xls|xlsx|csv)[^\"\']*) ...
++                                                                  ~
+Array index expression is missing or not valid.
+At line:1 char:375
++ ... ref=[\"\']([^\"\']*\.(?:xls|xlsx|csv)[^\"\']*)[\"\']', html, re.I)))"
++                                                                      ~
+Unexpected token ')' in expression or statement.
+At line:1 char:376
++ ... ref=[\"\']([^\"\']*\.(?:xls|xlsx|csv)[^\"\']*)[\"\']', html, re.I)))"
++                                                                       ~
+Unexpected token ')' in expression or statement.
+At line:1 char:377
++ ... ref=[\"\']([^\"\']*\.(?:xls|xlsx|csv)[^\"\']*)[\"\']', html, re.I)))"
++                                                                        ~
+Unexpected token ')' in expression or statement.
+At line:1 char:378
++ ... ref=[\"\']([^\"\']*\.(?:xls|xlsx|csv)[^\"\']*)[\"\']', html, re.I)))"
++                                                                         ~
+The string is missing the terminator: ".
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingArrayIndexExpression
+ 

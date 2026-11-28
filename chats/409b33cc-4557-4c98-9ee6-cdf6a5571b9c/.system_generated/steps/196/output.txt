@@ -1,0 +1,65 @@
+Created At: 2026-11-27T20:10:51+08:00
+Completed At: 2026-11-27T20:10:53+08:00
+Command exited with code 0.
+
+Command output:
+       _cons |   6.036426   .1071327    56.35   0.000      5.82645    6.246403
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        21           1          20     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+. esttab p1 p2 using "`tab'\stata_table4_placebo.csv", ///
+>     b(4) se(4) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N r2_a, fmt(0 4)) ///
+>     mtitles("Placebo_WLS" "Placebo_PPML") ///
+>     label replace csv
+(output written to C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electr
+> onics-research\output\tables\stata_table4_placebo.csv)
+
+. 
+. esttab p1 p2 using "`tab'\stata_table4_placebo.rtf", ///
+>     b(4) se(4) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N r2_a, fmt(0 4)) ///
+>     mtitles("(1) Time Placebo WLS" "(2) Time Placebo PPML") ///
+>     title("Table 4: Time Placebo Test (24-Month Shifted Shock on Pre-Period 2
+> 023.01-2024.09)") label replace
+(output written to C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electr
+> onics-research\output\tables\stata_table4_placebo.rtf)
+
+. restore
+
+. 
+. *----------------------------------------------------------------------------
+> ---
+. * 10. Figure 3: 500-Iteration Permutation Placebo Test (Shuffling US_Exposure
+> )
+. *----------------------------------------------------------------------------
+> ---
+. preserve
+
+. set seed 20261127
+
+. keep if core_top20 == 1
+(1,305 observations deleted)
+
+. quietly reghdfe ln_export tpu_x_exp_lag0 tpu_x_exp_lag1 tpu_x_exp_lag2 tpu_x_
+> exp_lag3 tariff_eff ///
+>     [aw=vn_export_usa_2023], absorb(hs4_id ym_dt)
+
+. local true_b0 = _b[tpu_x_exp_lag0]
+
+. 
+. preserve
+already preserved
+r(621);
+
+end of do-file
+r(621);

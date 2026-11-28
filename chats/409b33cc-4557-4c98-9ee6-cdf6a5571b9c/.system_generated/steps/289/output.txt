@@ -1,0 +1,276 @@
+Created At: 2026-11-27T21:19:13+08:00
+Completed At: 2026-11-27T21:19:22+08:00
+Command exited with code 0.
+
+Command output:
+
+. set more off
+
+. local root "C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics
+> -research"
+
+. use "`root'\data\processed\panel_hs85_monthly.dta", clear
+
+. 
+. keep if core_top20 == 1
+(1,305 observations deleted)
+
+. * Month index 1..45 (2023m1=1 .. 2024m10=22 .. 2026m9=45)
+. gen int m_idx = ym_dt - tm(2023m1) + 1
+
+. forvalues m = 1/45 {
+  2.     gen double esm_`m' = us_exposure_2023 * (m_idx == `m')
+  3. }
+
+. * Reference month = 2024m10 (m_idx = 22, last tranquil month before Nov 2024 
+> election)
+. drop esm_22
+
+. 
+. display "=== REAL MONTHLY EVENT STUDY (PPML, ref = 2024m10) ==="
+=== REAL MONTHLY EVENT STUDY (PPML, ref = 2024m10) ===
+
+. eststo es_m_ppml: ppmlhdfe exp_musd esm_* tariff_eff, absorb(hs4_id ym_dt) vc
+> e(cluster hs4_id)
+Iteration 1:   deviance = 3.4822e+04  eps = .         iters = 4    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -2.85  P   
+Iteration 2:   deviance = 1.8532e+04  eps = 8.79e-01  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -3.75      
+Iteration 3:   deviance = 1.7593e+04  eps = 5.33e-02  iters = 3    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.22      
+Iteration 4:   deviance = 1.7567e+04  eps = 1.50e-03  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.34      
+Iteration 5:   deviance = 1.7567e+04  eps = 4.34e-06  iters = 2    tol = 1.0e-0
+> 4                                                                            
+>    min(eta) =  -4.35      
+Iteration 6:   deviance = 1.7567e+04  eps = 5.48e-11  iters = 2    tol = 1.0e-0
+> 5                                                                            
+>    min(eta) =  -4.35   S  
+Iteration 7:   deviance = 1.7567e+04  eps = 2.55e-16  iters = 2    tol = 1.0e-0
+> 7                                                                            
+>    min(eta) =  -4.35   S O
+-------------------------------------------------------------------------------
+> -----------------------------
+(legend: p: exact partial-out   s: exact solver   h: step-halving   o: epsilon 
+> below tolerance)
+Converged in 7 iterations and 18 HDFE sub-iterations (tol = 1.0e-08)
+warning: missing F statistic; dropped variables due to collinearity or too few 
+> clusters
+
+HDFE PPML regression                              No. of obs      =        855
+Absorbing 2 HDFE groups                           Residual df     =         18
+Statistics robust to heteroskedasticity           Wald chi2(45)   =          .
+Deviance             =  17566.67613               Prob > chi2     =          .
+Log pseudolikelihood = -11442.61125               Pseudo R2       =     0.9568
+
+Number of clusters (hs4_id) =         19
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       esm_1 |   -.321002   .7851958    -0.41   0.683    -1.859957    1.217954
+       esm_2 |  -1.174551   1.203677    -0.98   0.329    -3.533715    1.184613
+       esm_3 |   -.629036   1.139025    -0.55   0.581    -2.861485    1.603413
+       esm_4 |  -.1700916    .701494    -0.24   0.808    -1.544995    1.204811
+       esm_5 |  -1.820899   1.588416    -1.15   0.252    -4.934138     1.29234
+       esm_6 |  -1.285567   1.595645    -0.81   0.420    -4.412973    1.841839
+       esm_7 |  -.8579568    1.17006    -0.73   0.463    -3.151232    1.435318
+       esm_8 |  -1.611439   1.601951    -1.01   0.314    -4.751205    1.528328
+       esm_9 |   .1976772   .7027844     0.28   0.778    -1.179755    1.575109
+      esm_10 |   .2830748   .6542348     0.43   0.665    -.9992018    1.565351
+      esm_11 |   .1509242   .6769973     0.22   0.824    -1.175966    1.477815
+      esm_12 |   .2308309   .7341861     0.31   0.753    -1.208147    1.669809
+      esm_13 |  -.5300819   .8143603    -0.65   0.515    -2.126199    1.066035
+      esm_14 |  -.2212587   .7343167    -0.30   0.763    -1.660493    1.217976
+      esm_15 |  -.1818782   .4577999    -0.40   0.691    -1.079149     .715393
+      esm_16 |  -.0549446   .5292815    -0.10   0.917    -1.092317     .982428
+      esm_17 |   -.449479   .3401924    -1.32   0.186    -1.116244    .2172858
+      esm_18 |  -.2785865   .3929613    -0.71   0.478    -1.048776    .4916034
+      esm_19 |  -1.025579   .8480847    -1.21   0.227    -2.687795    .6366363
+      esm_20 |  -.4697419   .2956032    -1.59   0.112    -1.049114    .1096297
+      esm_21 |   .0971065   .3933926     0.25   0.805    -.6739288    .8681418
+      esm_23 |  -.1233002   .2647075    -0.47   0.641    -.6421174    .3955171
+      esm_24 |  -.8864297   .7959725    -1.11   0.265    -2.446507    .6736477
+      esm_25 |   .6232649   .5608371     1.11   0.266    -.4759556    1.722486
+      esm_26 |   .4497101   .5037392     0.89   0.372    -.5376007    1.437021
+      esm_27 |   .3683934   .4965136     0.74   0.458    -.6047554    1.341542
+      esm_28 |   .8323009   .4391457     1.90   0.058    -.0284088    1.693011
+      esm_29 |    .754122    .487495     1.55   0.122    -.2013508    1.709595
+      esm_30 |   .6282377   .7000968     0.90   0.370    -.7439268    2.000402
+      esm_31 |   1.129915   .7376966     1.53   0.126    -.3159436    2.575774
+      esm_32 |   1.237754   .6696745     1.85   0.065    -.0747835    2.550292
+      esm_33 |   .8741484   .5997977     1.46   0.145    -.3014334     2.04973
+      esm_34 |   .7541295   .7531206     1.00   0.317    -.7219597    2.230219
+      esm_35 |   .6166698   .6809961     0.91   0.365    -.7180581    1.951398
+      esm_36 |   .0272761   .5318792     0.05   0.959    -1.015188     1.06974
+      esm_37 |  -.1073543   .4784787    -0.22   0.822    -1.045155    .8304467
+      esm_38 |  -.8884517   .8455429    -1.05   0.293    -2.545685     .768782
+      esm_39 |  -1.695119   1.168597    -1.45   0.147    -3.985527     .595289
+      esm_40 |  -1.996203   1.309329    -1.52   0.127     -4.56244    .5700338
+      esm_41 |  -2.162784   1.276912    -1.69   0.090    -4.665486    .3399172
+      esm_42 |  -2.232754   2.105963    -1.06   0.289    -6.360366    1.894858
+      esm_43 |  -.9661972   1.341142    -0.72   0.471    -3.594787    1.662393
+      esm_44 |  -2.252422   2.309171    -0.98   0.329    -6.778314    2.273471
+      esm_45 |  -2.205985   2.376161    -0.93   0.353    -6.863175    2.451205
+  tariff_eff |  -2.561922   .8248127    -3.11   0.002    -4.178525   -.9453188
+       _cons |   6.933632    .123406    56.19   0.000     6.691761    7.175503
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+. display "=== REAL MONTHLY EVENT STUDY (WLS, ref = 2024m10) ==="
+=== REAL MONTHLY EVENT STUDY (WLS, ref = 2024m10) ===
+
+. eststo es_m_wls: reghdfe ln_export esm_* tariff_eff [aw=vn_export_usa_2023], 
+> absorb(hs4_id ym_dt) vce(cluster hs4_id)
+(MWFE estimator converged in 2 iterations)
+warning: missing F statistic; dropped variables due to collinearity or too few 
+> clusters
+
+HDFE Linear regression                            Number of obs   =        855
+Absorbing 2 HDFE groups                           F(  45,     18) =          .
+Statistics robust to heteroskedasticity           Prob > F        =          .
+                                                  R-squared       =     0.9818
+                                                  Adj R-squared   =     0.9792
+                                                  Within R-sq.    =     0.1782
+Number of clusters (hs4_id)  =         19         Root MSE        =     0.2277
+
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+   ln_export | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+       esm_1 |  -.9744934   .4930175    -1.98   0.064    -2.010285     .061298
+       esm_2 |  -1.776756   .8208337    -2.16   0.044    -3.501263   -.0522484
+       esm_3 |  -1.438427   .7714111    -1.86   0.079    -3.059102     .182247
+       esm_4 |  -.8229293   .3646004    -2.26   0.037    -1.588926   -.0569323
+       esm_5 |  -1.863849   .9369294    -1.99   0.062    -3.832265    .1045664
+       esm_6 |  -1.438706   .9887242    -1.46   0.163    -3.515939    .6385264
+       esm_7 |  -1.285194   .7101866    -1.81   0.087    -2.777241    .2068529
+       esm_8 |  -1.758515    1.02151    -1.72   0.102    -3.904628    .3875982
+       esm_9 |  -.4395532   .3692624    -1.19   0.249    -1.215345    .3362383
+      esm_10 |  -.2228862   .3334112    -0.67   0.512     -.923357    .4775847
+      esm_11 |   -.493077     .39244    -1.26   0.225    -1.317563     .331409
+      esm_12 |   .0338775   .7959503     0.04   0.967    -1.638352    1.706107
+      esm_13 |  -1.194514   .5810374    -2.06   0.055    -2.415229    .0261998
+      esm_14 |  -.6461115   .6893572    -0.94   0.361    -2.094397    .8021742
+      esm_15 |  -.5474774   .4835804    -1.13   0.272    -1.563442    .4684874
+      esm_16 |  -.5354164    .310562    -1.72   0.102    -1.187883    .1170502
+      esm_17 |  -.7800497   .3410805    -2.29   0.035    -1.496633   -.0634661
+      esm_18 |  -.4926844   .2241917    -2.20   0.041    -.9636936   -.0216752
+      esm_19 |  -1.114059   .8172331    -1.36   0.190    -2.831002    .6028838
+      esm_20 |  -.3445758    .301624    -1.14   0.268    -.9782642    .2891127
+      esm_21 |  -.0499225    .414088    -0.12   0.905    -.9198891    .8200441
+      esm_23 |  -.1951665   .2805466    -0.70   0.496     -.784573    .3942401
+      esm_24 |  -.5469081   .5570636    -0.98   0.339    -1.717255     .623439
+      esm_25 |  -.1073263    .439724    -0.24   0.810    -1.031152    .8164996
+      esm_26 |   .2458894   .6111893     0.40   0.692    -1.038172     1.52995
+      esm_27 |   .1434331   .7221693     0.20   0.845    -1.373788    1.660655
+      esm_28 |   .7662415   .7130477     1.07   0.297    -.7318161    2.264299
+      esm_29 |   .4045378   .3885358     1.04   0.312    -.4117457    1.220821
+      esm_30 |     .80447   1.122988     0.72   0.483     -1.55484     3.16378
+      esm_31 |   1.014252   .9283094     1.09   0.289    -.9360534    2.964558
+      esm_32 |   .8532025    .749934     1.14   0.270    -.7223504    2.428755
+      esm_33 |   .8709529   .8566139     1.02   0.323     -.928726    2.670632
+      esm_34 |   .9249588   1.279362     0.72   0.479     -1.76288    3.612798
+      esm_35 |   1.051186   1.326277     0.79   0.438    -1.735219    3.837591
+      esm_36 |  -.2320076   .6969314    -0.33   0.743    -1.696206    1.232191
+      esm_37 |  -.4161055   .6736772    -0.62   0.545    -1.831449    .9992377
+      esm_38 |   -.366963   .7318448    -0.50   0.622    -1.904512    1.170586
+      esm_39 |  -.9864266   .6507534    -1.52   0.147    -2.353609    .3807556
+      esm_40 |  -1.077429   .5695702    -1.89   0.075    -2.274051    .1191938
+      esm_41 |  -1.069904   .5112629    -2.09   0.051    -2.144028    .0042192
+      esm_42 |    .590269   1.674513     0.35   0.729    -2.927752     4.10829
+      esm_43 |   .8950414   1.707718     0.52   0.607    -2.692742    4.482825
+      esm_44 |   .5727659   1.251282     0.46   0.653     -2.05608    3.201611
+      esm_45 |   1.248593    1.83581     0.68   0.505    -2.608302    5.105487
+  tariff_eff |  -1.868833   .7728771    -2.42   0.026    -3.492587    -.245078
+       _cons |   20.54021   .1215382   169.00   0.000     20.28487    20.79555
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        45           1          44     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+. * Plot monthly coefficients cleanly (PPML)
+. coefplot es_m_ppml, ///
+>     keep(esm_*) ///
+>     vertical yline(0, lcolor(gs8) lpattern(dash)) ///
+>     xline(22, lcolor(cranberry) lpattern(shortdash)) ///
+>     xline(27, lcolor(navy) lpattern(shortdash)) ///
+>     xline(37, lcolor(forest_green) lpattern(shortdash)) ///
+>     xline(42, lcolor(dkorange) lpattern(shortdash)) ///
+>     mcolor(navy) msize(small) ciopts(lcolor(navy%55) lwidth(thin)) ///
+>     xlabel(1 "23-01" 4 "23-04" 7 "23-07" 10 "23-10" 13 "24-01" 16 "24-04" 19 
+> "24-07" ///
+>            22 "24-11" 25 "25-02" 27 "25-04" 30 "25-07" 33 "25-10" 37 "26-02" 
+> 40 "26-05" 42 "26-07" 44 "26-09", ///
+>            angle(45) labsize(vsmall)) ///
+>     ylabel(, angle(0) labsize(small)) ///
+>     ytitle("Monthly Event-Study Coef (PPML, Ref=2024.10)", size(small)) ///
+>     xtitle("Month (24.11 Threat | 25.04 IEEPA | 26.02 Sec122 | 26.07 Sec301)"
+> , size(small)) ///
+>     title("Monthly DID Event Study: Vietnam Electronics Exports to US (PPML)"
+> , size(medsmall)) ///
+>     scheme(s2color)
+
+. graph export "`root'\output\figures\did_fig1_event_study_monthly.png", width(
+> 2000) replace
+file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\did_fig1_event_study_monthly.png saved as PNG format
+
+. 
+. * Also plot WLS monthly
+. coefplot es_m_wls, ///
+>     keep(esm_*) ///
+>     vertical yline(0, lcolor(gs8) lpattern(dash)) ///
+>     xline(22, lcolor(cranberry) lpattern(shortdash)) ///
+>     xline(27, lcolor(navy) lpattern(shortdash)) ///
+>     xline(37, lcolor(forest_green) lpattern(shortdash)) ///
+>     xline(42, lcolor(dkorange) lpattern(shortdash)) ///
+>     mcolor(navy) msize(small) ciopts(lcolor(navy%55) lwidth(thin)) ///
+>     xlabel(1 "23-01" 4 "23-04" 7 "23-07" 10 "23-10" 13 "24-01" 16 "24-04" 19 
+> "24-07" ///
+>            22 "24-11" 25 "25-02" 27 "25-04" 30 "25-07" 33 "25-10" 37 "26-02" 
+> 40 "26-05" 42 "26-07" 44 "26-09", ///
+>            angle(45) labsize(vsmall)) ///
+>     ylabel(, angle(0) labsize(small)) ///
+>     ytitle("Monthly Event-Study Coef (WLS, Ref=2024.10)", size(small)) ///
+>     xtitle("Month (24.11 Threat | 25.04 IEEPA | 26.02 Sec122 | 26.07 Sec301)"
+> , size(small)) ///
+>     title("Monthly DID Event Study: Vietnam Electronics Exports to US (WLS)",
+>  size(medsmall)) ///
+>     scheme(s2color)
+
+. graph export "`root'\output\figures\did_fig1_event_study_monthly_wls.png", wi
+> dth(2000) replace
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\did_fig1_event_study_monthly_wls.png not found)
+file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\figures\did_fig1_event_study_monthly_wls.png saved as PNG
+    format
+
+. 
+end of do-file

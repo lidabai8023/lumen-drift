@@ -1,0 +1,12 @@
+Created At: 2026-11-27T23:00:20+08:00
+Completed At: 2026-11-27T23:00:22+08:00
+Command exited with code 1.
+
+Command output:
+At line:3 char:8
++ foreach f in @("$scr\06_stata_analysis.do", "$scr\07_stata_did_analys ...
++        ~
+Missing opening '(' after keyword 'foreach'.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingOpenParenthesisAfterKeyword
+ 

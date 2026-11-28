@@ -1,0 +1,65 @@
+Created At: 2026-11-27T18:40:18+08:00
+Completed At: 2026-11-27T18:40:29+08:00
+Command exited with code 0.
+
+Command output:
+Log pseudolikelihood = -2591.503979               Pseudo R2       =     0.9608
+
+Number of clusters (hs4_id) =         19
+                                (Std. err. adjusted for 19 clusters in hs4_id)
+------------------------------------------------------------------------------
+             |               Robust
+    exp_musd | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+plac_x_exp~0 |   .0671831   .1411992     0.48   0.634    -.2095623    .3439285
+plac_x_exp~1 |  -.3820303   .2500906    -1.53   0.127    -.8721989    .1081384
+plac_x_exp~2 |   .1464083   .1065507     1.37   0.169    -.0624273    .3552439
+plac_x_exp~3 |  -.0905924   .1049091    -0.86   0.388    -.2962104    .1150255
+  tariff_eff |   19.39598   5.482356     3.54   0.000     8.650761     30.1412
+       _cons |   6.036426   .1071327    56.35   0.000      5.82645    6.246403
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+      hs4_id |        19          19           0    *|
+       ym_dt |        21           1          20     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. 
+. esttab p1 p2 using "`tab'\stata_table4_placebo.csv", ///
+>     b(4) se(4) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N r2_a, fmt(0 4)) ///
+>     mtitles("Placebo_WLS" "Placebo_PPML") ///
+>     label replace csv
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\tables\stata_table4_placebo.csv not found)
+(output written to C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electr
+> onics-research\output\tables\stata_table4_placebo.csv)
+
+. 
+. esttab p1 p2 using "`tab'\stata_table4_placebo.rtf", ///
+>     b(4) se(4) star(* 0.10 ** 0.05 *** 0.01) ///
+>     stats(N r2_a, fmt(0 4)) ///
+>     mtitles("(1) Time Placebo WLS" "(2) Time Placebo PPML") ///
+>     title("Table 4: Time Placebo Test (24-Month Shifted Shock on Pre-Period 2
+> 023.01-2024.09)") label replace
+(file
+    C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-researc
+    > h\output\tables\stata_table4_placebo.rtf not found)
+(output written to C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electr
+> onics-research\output\tables\stata_table4_placebo.rtf)
+
+. restore
+
+. 
+. log close
+      name:  <unnamed>
+       log:  C:\Users\Mayn\.gemini\antigravity\scratch\vietnam-tpu-electronics-
+> research\scripts\06_stata_analysis.log
+  log type:  text
+ closed on:  27 Nov 2026, 18:40:28
+-------------------------------------------------------------------------------

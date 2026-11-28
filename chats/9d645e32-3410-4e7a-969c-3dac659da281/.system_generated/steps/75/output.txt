@@ -1,0 +1,5 @@
+Command exited with code 0.
+
+Command output:
+Total HS85 6-digit codes in UN reference: 420
+Comtrade HS6 batch status: 200 rows: 106
